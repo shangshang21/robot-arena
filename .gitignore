@@ -3,6 +3,8 @@
 /MCP-A.json
 /MCP-B.json
 connection.json
+players.json
+players.json.tmp
 server.pid
 *.log
 *.jsonl

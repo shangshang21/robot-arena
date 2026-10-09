@@ -1,5 +1,5 @@
 {
-  "name": "robot-arena", "version": "1.1.0", "private": true, "type": "module",
+  "name": "robot-arena", "version": "1.1.1", "private": true, "type": "module",
   "description": "A local two-robot arena with two stdio MCP controllers. No model API keys or runtime dependencies.",
   "scripts": { "start": "node server.mjs", "test": "node --test tests/*.test.mjs" },
   "engines": { "node": ">=22" }

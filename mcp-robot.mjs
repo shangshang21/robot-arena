@@ -13,7 +13,7 @@ const tools=[
   {name:'observe_arena',description:'读取规则、地图、位置、血量、上一回合结果和自己是否可以行动。不会泄露对方尚未结算的动作。',inputSchema:props(),annotations:{readOnlyHint:true}},
   {name:'act',description:'当前回合锁定一个动作。双方各提交一次后同时结算；move 移动一格，shoot 直线六格，wait 等待。必须使用最新 matchId 和 round。',
     inputSchema:props({matchId:{type:'string'},round:{type:'integer',minimum:1},action:{type:'string',enum:['move','shoot','wait']},direction:{type:'string',enum:['up','right','down','left']},reason:{type:'string',maxLength:180}},['matchId','round','action'])},
-  {name:'wait_for_turn',description:'等待开始、下一个可行动回合或比赛结束，最多30秒。等待返回后检查状态；未开始或暂停时继续等，不要结束自己的会话。',
+  {name:'wait_for_turn',description:'等待开始、下一回合或比赛结束，最多30秒。未开始或暂停时继续等；finished 时使用 afterRound:0 等待用户重置下一局，保持参赛，不结束会话。',
     inputSchema:props({matchId:{type:'string'},afterRound:{type:'integer',minimum:0},timeoutSeconds:{type:'number',minimum:0,maximum:30}},['matchId','afterRound']),annotations:{readOnlyHint:true}}
 ].map(t=>({...t,annotations:{destructiveHint:false,openWorldHint:false,...t.annotations}}));
 let initialized=false,active=0;
@@ -40,8 +40,8 @@ async function request(req){
       case 'initialize':{
         const supported=['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
         result={protocolVersion:supported.includes(req.params?.protocolVersion)?req.params.protocolVersion:'2025-06-18',
-          capabilities:{tools:{}},serverInfo:{name:`robot-arena-${side}`,version:'1.1.0'},
-          instructions:`你只控制机器人 ${side}。只使用本 MCP 的四个工具参加比赛。先接入，再等用户开始。每回合重新推理并交一个动作，禁止批量预设动作。没有模型API调用，没有对外网络攻击。`};break;
+          capabilities:{tools:{}},serverInfo:{name:`robot-arena-${side}`,version:'1.1.1'},
+          instructions:`你只控制机器人 ${side}。只使用本 MCP 的四个工具参加比赛。先接入，再等用户开始。每回合重新推理并交一个动作，禁止批量预设动作。比赛结束后用 wait_for_turn(afterRound:0) 等待下一局，直到用户让你退出。重置保留身份，无需重配 MCP。没有模型API调用，没有对外网络攻击。`};break;
       }
       case 'ping':result={};break;
       case 'tools/list':result={tools};break;

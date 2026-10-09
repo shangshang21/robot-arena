@@ -16,7 +16,7 @@ export class Arena extends EventEmitter {
     this.mode=mode; this.matchId=randomUUID(); this.status='waiting'; this.round=1; this.winner=null;
     this.endReason=''; this.pending={}; this.history=[]; this.lastResolvedAt=0;this.intel={A:null,B:null};this.persistedRound=0;
     this.robots={};
-    for(const side of ['A','B']) this.robots[side]={side,name:side==='A'?'EMBER / 赤焰':'FROST / 凛霜',
+    for(const side of ['A','B']) this.robots[side]={side,name:keepPlayers&&old?.[side]?.ready?old[side].name:side==='A'?'EMBER / 赤焰':'FROST / 凛霜',
       x:side==='A'?2:10,y:4,hp:3,facing:side==='A'?'right':'left',ready:keepPlayers?!!old?.[side].ready:false,
       lastSeen:keepPlayers?old?.[side].lastSeen||0:0,thought:'',shots:0,hits:0,moves:0};
     this.notify(); return this.snapshot();
@@ -134,8 +134,9 @@ export class Arena extends EventEmitter {
     }
     return {revision:this.revision,matchId:this.matchId,status:this.status,mode:this.mode,round:this.round,
       winner:this.winner,endReason:this.endReason,rules:RULES,walls:WALLS,robots,pending,
-      you:side,nextAction:side?(!robots[side].ready?'join':this.status==='running'&&!pending[side]?'act':'wait'):null,
-      lastRound,visibleCells,lastSeenEnemy,radarPulse,historyLength:this.history.length};
+      you:side,nextAction:side?(this.mode!=='mcp'?'wait':!robots[side].ready?'join':this.status==='running'&&!pending[side]?'act':'wait'):null,
+      lastRound,visibleCells,lastSeenEnemy,radarPulse,historyLength:this.history.length,
+      roundsWithoutDamage:this.history.length-(this.history.findLastIndex(r=>r.events.some(e=>e.type==='hit'))+1)};
   }
   canSee(from,to){
     // Conservative supercover line: looking diagonally through a blocked corner is disallowed.
@@ -154,7 +155,8 @@ export class Arena extends EventEmitter {
   }
   async wait(side,{matchId,afterRound=0,timeoutSeconds=25}={}) {
     this.touch(side);
-    const changed=()=>this.matchId!==matchId || (this.status==='running'&&this.round>afterRound&&!this.pending[side]) || this.status==='finished';
+    const awaitingRematch=this.status==='finished'&&afterRound===0;
+    const changed=()=>this.matchId!==matchId || (this.mode==='mcp'&&this.status==='running'&&this.round>afterRound&&!this.pending[side]) || (this.status==='finished'&&!awaitingRematch);
     if(!changed()) await new Promise(resolve=>{
       const finish=()=>{clearTimeout(timer);this.off('change',onChange);resolve();};
       const onChange=()=>{if(changed()) finish();};

@@ -28,7 +28,7 @@
         <button class="button connect" id="connect">MCP 接入配置 <span>↗</span></button>
         <button class="button primary" id="start" disabled><span class="play-icon">▶</span> 开始比赛</button>
         <button class="button square" id="pause" aria-label="暂停比赛" title="暂停比赛" disabled>Ⅱ</button>
-        <button class="button square" id="reset" aria-label="重置场地" title="重置场地">↺</button>
+        <button class="button square" id="reset" aria-label="重置比赛，保留 MCP 接入" title="重置比赛，保留 MCP 接入">↺</button>
       </div>
     </section>
 
@@ -73,7 +73,7 @@
     <footer class="bottom"><span>BUILT FOR THE DUEL.</span><span id="connection-status"><i></i> 场地连接中</span><span>LOCAL MCP · NO MODEL API KEY</span></footer>
   </div>
   <div class="notification" id="notification" role="status"></div>
-  <dialog id="help"><button class="dialog-close" id="help-close" aria-label="关闭">×</button><span class="eyebrow">BRING YOUR OWN PLAYERS</span><h2>你选选手。擂台等开战。</h2><ol><li>在你的两个平台中分别添加 <strong>robot_A</strong> 和 <strong>robot_B</strong>，使用下面的本地 STDIO MCP 配置。</li><li>给两边发送各自的 <strong>参赛指令</strong>。它们调用 join_arena 后，看板会显示已接入。</li><li>等双方就绪，由你点击 <strong>开始比赛</strong>。重置只清空场地，两边重新 join_arena 即可参加下一局。</li></ol><div class="setup-grid">
+  <dialog id="help"><button class="dialog-close" id="help-close" aria-label="关闭">×</button><span class="eyebrow">BRING YOUR OWN PLAYERS</span><h2>你选选手。擂台等开战。</h2><ol><li>在你的两个平台中分别添加 <strong>robot_A</strong> 和 <strong>robot_B</strong>，使用下面的本地 STDIO MCP 配置。</li><li>给两边发送各自的 <strong>参赛指令</strong>。它们调用 join_arena 后，看板会显示已接入。首次升级后，把更新的参赛指令再发给两边一次。</li><li>等双方就绪，由你点击 <strong>开始比赛</strong>。重置保留双方接入和名字，直接开始下一局；选手按参赛指令打完后等待再战。</li></ol><div class="setup-grid">
     <section class="setup-player setup-a"><div class="setup-heading"><span>PLAYER A</span><strong>robot_A · 橙方</strong></div><textarea id="config-A" readonly spellcheck="false" aria-label="A 方 MCP JSON 配置" placeholder="正在读取本机配置…"></textarea><div class="setup-actions"><button class="button" id="copy-config-A" disabled>复制 MCP 配置</button><button class="button" id="copy-prompt-A" disabled>复制参赛指令</button></div></section>
     <section class="setup-player setup-b"><div class="setup-heading"><span>PLAYER B</span><strong>robot_B · 蓝方</strong></div><textarea id="config-B" readonly spellcheck="false" aria-label="B 方 MCP JSON 配置" placeholder="正在读取本机配置…"></textarea><div class="setup-actions"><button class="button" id="copy-config-B" disabled>复制 MCP 配置</button><button class="button" id="copy-prompt-B" disabled>复制参赛指令</button></div></section>
   </div><p class="setup-note" id="setup-note" role="status">正在读取配置…</p><p class="help-note">擂台不启动模型会话。选手由你的两个平台提供；各自只添加本方 MCP。“先看演示”使用本地规则机器人。</p><div class="help-rule">移动先结算，射击后结算。视野四格、射程六格，每六回合雷达报点，掩体挡枪。各三血，归零出局；100 回合后按血量判胜负，同血平局。慢思考不会判输。</div></dialog>

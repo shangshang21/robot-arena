@@ -12,7 +12,7 @@ async function control(action){
   try{const r=await fetch('/api/control',{method:'POST',headers:{'Content-Type':'application/json','X-Arena-Control':controlToken},body:JSON.stringify({action})});
     const data=await r.json();if(!r.ok)throw Error(data.error);
     if(action==='demo')notify('已载入本地规则机器人。点击开始观看演示，不消耗模型额度。');
-    if(action==='reset')returnToLive();
+    if(action==='reset'){returnToLive();notify('比赛已重置，保留双方 MCP 接入。双方就绪后可直接开始下一局。');}
   }catch(e){notify(e.message);}finally{busy=false;if(live)updateUI(live);}
 }
 for(const id of ['demo','start','pause','reset'])$(id).addEventListener('click',()=>control(id));
@@ -46,15 +46,16 @@ function updateUI(s){
   const labels={waiting:complete?'双方已就绪':'等待接入',running:'比赛进行中',paused:'比赛已暂停',finished:s.winner==='draw'?'本局平局':`机器人 ${s.winner} 获胜`};
   $('phase').textContent=replayHistory?`回放第 ${s.round} 回合`:labels[s.status];
   let detail=s.status==='waiting'?(complete?'点击开始，由你发出第一道指令':'先接入两个 AI，再开始比赛'):
-    s.status==='running'?'双方思考后同时结算，等待也是比赛的一部分':s.status==='paused'?'现场已冻结，点击继续恢复比赛':s.endReason;
+    s.status==='running'?(s.roundsWithoutDamage>=8?`已连续 ${s.roundsWithoutDamage} 回合无命中，裁判仍正常推进`:'等待双方提交动作，再同时结算'):s.status==='paused'?'现场已冻结，点击继续恢复比赛':`${s.endReason} · 重置保留双方接入`;
   $('phase-detail').textContent=replayHistory?'正在查看历史动作；点击返回实时战场继续观战':detail;
   $('phase-dot').className='state-dot'+(s.status==='running'?' live':'');
   $('start').disabled=busy||!complete||s.status==='running'||s.status==='finished'||!!replayHistory;
   $('start').innerHTML=`<span class="play-icon">▶</span> ${s.status==='paused'?'继续比赛':'开始比赛'}`;
   $('pause').disabled=busy||s.status!=='running'||!!replayHistory;
+  $('reset').disabled=busy||!!replayHistory;
   $('connect').disabled=false;
   $('connect').innerHTML='MCP 接入配置 <span>↗</span>';
-  $('demo').disabled=busy||s.status!=='waiting'||s.robots.A.ready||s.robots.B.ready;
+  $('demo').disabled=busy||!['waiting','finished'].includes(s.status)||!!replayHistory;
   $('mode').textContent=replayHistory?'比赛回放':s.mode==='demo'?'规则机器人演示':s.radarPulse?'雷达脉冲 · 坐标公布':'MCP · 有限视野';
   $('mode').className='mode-badge'+(s.mode==='demo'?' demo':'');
   $('round').textContent=s.status==='waiting'?'—':pad(s.round);
@@ -69,7 +70,7 @@ function updateUI(s){
     $('link-'+side).textContent=conn;$('link-'+side).className='link-state'+(r.ready?' ready':'');
     const d=$('decision-'+side);
     d.className='decision-state'+(s.status==='running'?(s.pending[side]?' submitted':' thinking'):'');
-    d.querySelector('span').textContent=s.status==='finished'?(r.hp===0?'装甲归零，退出战场':'本局已结束'):s.status==='paused'?'等待继续比赛':s.status==='running'?(s.pending[side]?'动作已锁定，等待结算':'正在判断下一步…'):r.ready?'已就绪，等待你开始':'等待机器人接入';
+    d.querySelector('span').textContent=s.status==='finished'?(r.hp===0?'本局归零，保持接入':'本局结束，保持接入'):s.status==='paused'?'等待继续比赛':s.status==='running'?(s.pending[side]?'动作已锁定，等待结算':`等待 ${side} 提交动作`):r.ready?'已就绪，等待你开始':'等待机器人接入';
     $('thought-'+side).textContent=r.thought||'接入后，这里会显示机器人每回合的判断。';
     $('sync-'+side).className=s.pending[side]?'active':'';
   }
@@ -78,7 +79,7 @@ function updateUI(s){
   const overlay=$('overlay');overlay.className='arena-overlay'+(s.status==='running'?' hidden':'')+(s.winner==='A'?' win-a':s.winner==='B'?' win-b':'');
   $('overlay-kicker').textContent={waiting:'STANDING BY',running:'LIVE',paused:'TIME OUT',finished:s.winner==='draw'?'DRAW':'MATCH COMPLETE'}[s.status];
   $('overlay-title').textContent={waiting:complete?'双方已就绪':'擂台已就绪',running:'',paused:'比赛暂停',finished:s.winner==='draw'?'势均力敌':`${s.winner==='A'?'赤焰':'凛霜'}获胜`}[s.status];
-  $('overlay-body').textContent=s.status==='finished'?`${s.endReason} · ${s.historyLength} 回合`:s.status==='paused'?'机器人会等待你的继续指令。':complete?'点击开始，让两个机器人交锋。':'接入双方，然后由你开始。';
+  $('overlay-body').textContent=s.status==='finished'?`${s.endReason} · ${s.historyLength} 回合 · 重置后可再战`:s.status==='paused'?'机器人会等待你的继续指令。':complete?'双方保持接入，点击开始比赛。':'接入双方，然后由你开始。';
   $('replay').disabled=!s.historyLength;
 }
 function addRecord(rec){

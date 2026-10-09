@@ -1,6 +1,6 @@
 import http from 'node:http';
-import { readFile, writeFile, mkdir, appendFile } from 'node:fs/promises';
-import { resolve, dirname, extname, join, basename } from 'node:path';
+import { readFile, writeFile, mkdir, appendFile, rename } from 'node:fs/promises';
+import { resolve, dirname, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { buildConnections } from './connection.mjs';
@@ -11,8 +11,25 @@ const DATA=process.env.ARENA_DATA_DIR||(basename(dirname(ROOT))==='outputs'?reso
 const PORT=Number(process.env.ARENA_PORT||8765);
 if(!Number.isInteger(PORT)||PORT<1024||PORT>65535)throw Error('Invalid ARENA_PORT');
 await mkdir(DATA,{recursive:true});
-const arena=new Arena(),tokens={A:randomBytes(24).toString('hex'),B:randomBytes(24).toString('hex')};
-const admin=randomBytes(24).toString('hex');
+let previous={};
+try{previous=JSON.parse(await readFile(resolve(DATA,'connection.json'),'utf8'));}catch{}
+const secret=value=>typeof value==='string'&&/^[a-f0-9]{48}$/.test(value)?value:randomBytes(24).toString('hex');
+const arena=new Arena(),tokens={A:secret(previous.tokens?.A),B:secret(previous.tokens?.B)};
+const admin=secret(previous.control);
+let roster={},rosterWrite=Promise.resolve();
+try{roster=JSON.parse(await readFile(resolve(DATA,'players.json'),'utf8'));}catch{}
+function restorePlayers(){
+  for(const side of ['A','B'])if(roster[side]?.ready===true&&typeof roster[side].name==='string')
+    Object.assign(arena.robots[side],{ready:true,name:roster[side].name.slice(0,32),lastSeen:Number(roster[side].lastSeen)||0});
+}
+restorePlayers();
+function savePlayers(){
+  roster=Object.fromEntries(['A','B'].map(side=>{const {name,ready,lastSeen}=arena.robots[side];return [side,{name,ready,lastSeen}];}));
+  const data=JSON.stringify(roster,null,2);
+  rosterWrite=rosterWrite.catch(()=>{}).then(async()=>{
+    const file=resolve(DATA,'players.json');await writeFile(file+'.tmp',data);await rename(file+'.tmp',file);
+  });return rosterWrite;
+}
 const clients=new Set();let demoTimer=null,shutdown=false;
 const safeEqual=(a,b)=>typeof a==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
 const state=()=>arena.snapshot();
@@ -24,7 +41,7 @@ arena.on('change',()=>{
     appendFile(resolve(DATA,`${arena.matchId}.jsonl`),JSON.stringify(last)+'\n').catch(()=>{});}
 });
 function runDemo(){
-  if(arena.robots.A.ready||arena.robots.B.ready)throw Error('请先重置，清空参赛状态后再演示。');
+  if(arena.status==='running'||arena.status==='paused')throw Error('请等当前比赛结束，或重置后再演示。');
   clearInterval(demoTimer);arena.reset({mode:'demo'});
   for(const s of ['A','B']){arena.robots[s].ready=true;arena.robots[s].name=s==='A'?'EMBER / 规则演示':'FROST / 规则演示';}
   arena.notify();
@@ -59,7 +76,10 @@ const server=http.createServer(async(req,res)=>{
       if(action==='start')result=arena.start();
       else if(action==='pause')result=arena.pause();
       else if(action==='reset'){
-        clearInterval(demoTimer);demoTimer=null;arena.persistedRound=0;result=arena.reset({mode:'mcp'});
+        const keepPlayers=arena.mode==='mcp';
+        clearInterval(demoTimer);demoTimer=null;arena.persistedRound=0;arena.reset({mode:'mcp',keepPlayers});
+        if(!keepPlayers){restorePlayers();arena.notify();}
+        result=state();
       }
       else if(action==='demo')result=runDemo();
       else throw Error('未知控制操作');
@@ -69,9 +89,12 @@ const server=http.createServer(async(req,res)=>{
       const {side,method,args={}}=await body(req);
       if(!tokens[side]||!safeEqual(req.headers.authorization,`Bearer ${tokens[side]}`)){respond(res,403,{error:'机器人身份无效'});return;}
       let result;
-      if(method==='join_arena'){result=arena.join(side,args.name);}
+      if(method==='join_arena'){result=arena.join(side,args.name);await savePlayers();}
       else if(method==='observe_arena'){arena.touch(side);result=arena.snapshot(side);}
-      else if(method==='act')result=arena.submit(side,args);
+      else if(method==='act'){
+        if(arena.mode!=='mcp')throw Error('当前是规则演示，请等待用户重置回 MCP 比赛。');
+        result=arena.submit(side,args);
+      }
       else if(method==='wait_for_turn')result=await arena.wait(side,args);
       else throw Error('机器人不能执行此操作');
       respond(res,200,result);return;
@@ -91,7 +114,7 @@ const server=http.createServer(async(req,res)=>{
 });
 const keepalive=setInterval(()=>{for(const c of clients)c.write(': heartbeat\n\n');},15000);
 server.listen(PORT,'127.0.0.1',async()=>{
-  await writeFile(resolve(DATA,'connection.json'),JSON.stringify({port:PORT,tokens,pid:process.pid},null,2));
+  await writeFile(resolve(DATA,'connection.json'),JSON.stringify({port:PORT,tokens,control:admin,pid:process.pid},null,2));
   console.log(`Robot arena: http://127.0.0.1:${PORT}`);
   await writeFile(resolve(DATA,'server.pid'),String(process.pid));
 });

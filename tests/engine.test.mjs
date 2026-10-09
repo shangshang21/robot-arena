@@ -68,6 +68,30 @@ test('wait_for_turn wakes on start and reset without fast polling',async()=>{
   a.start();assert.equal((await promise).status,'running');const old=a.matchId;
   const reset=a.wait('A',{matchId:old,afterRound:1,timeoutSeconds:1});a.reset();assert.notEqual((await reset).matchId,old);
 });
+test('reset keeps joined identities while clearing the completed match and pending actions',()=>{
+  const a=ready();a.join('A','平台 A');a.join('B','平台 B');const old=a.matchId;
+  a.robots.A.hp=1;act(a,'A','shoot','up');a.intel.A={x:10,y:4,round:1};
+  const state=a.reset({keepPlayers:true});
+  assert.notEqual(state.matchId,old);assert.equal(state.status,'waiting');assert.equal(state.round,1);
+  assert.equal(state.robots.A.name,'平台 A');assert.equal(state.robots.B.name,'平台 B');
+  assert.equal(state.robots.A.ready,true);assert.equal(state.robots.B.ready,true);
+  assert.equal(state.robots.A.hp,3);assert.equal(state.robots.A.shots,0);
+  assert.equal(state.pending.A,false);assert.equal(state.historyLength,0);assert.equal(a.snapshot('A').lastSeenEnemy,null);
+  assert.equal(a.snapshot('A').nextAction,'wait');a.start();act(a,'A');act(a,'B');assert.equal(a.round,2);
+});
+test('a finished player can long-wait for reset without returning finished in a polling loop',async()=>{
+  const a=ready();a.round=100;act(a,'A');act(a,'B');assert.equal(a.status,'finished');
+  const old=a.matchId;let settled=false;
+  const waiting=a.wait('A',{matchId:old,afterRound:0,timeoutSeconds:1}).then(s=>{settled=true;return s;});
+  await new Promise(r=>setImmediate(r));assert.equal(settled,false);
+  a.reset({keepPlayers:true});const state=await waiting;
+  assert.notEqual(state.matchId,old);assert.equal(state.status,'waiting');assert.equal(state.robots.A.ready,true);
+});
+test('no-damage feedback counts actual misses and clears after a hit',()=>{
+  const a=ready();act(a,'A','shoot','up');act(a,'B');assert.equal(a.snapshot().roundsWithoutDamage,1);
+  Object.assign(a.robots.A,{x:2,y:0});Object.assign(a.robots.B,{x:3,y:0});
+  act(a,'A','shoot','right');act(a,'B');assert.equal(a.snapshot().roundsWithoutDamage,0);
+});
 test('the free visual demo actually produces hits and a quick terminal result',()=>{
   const a=ready();
   while(a.status==='running'){
