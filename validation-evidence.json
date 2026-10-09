@@ -1,0 +1,3276 @@
+{
+  "records": [
+    {
+      "label": "pre-radar-real-ai",
+      "observedAt": "2026-10-09 16:10:06",
+      "status": "running",
+      "matchId": "dce5231d-33c2-4023-9b4f-074a34c58a13",
+      "round": 42,
+      "completedRounds": 41,
+      "winner": null,
+      "rules": {
+        "width": 13,
+        "height": 9,
+        "hp": 3,
+        "range": 6,
+        "vision": 4,
+        "maxRounds": 100,
+        "actions": [
+          "move",
+          "shoot",
+          "wait"
+        ],
+        "directions": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "explanation": "双方每回合各交一个动作，同时结算。先移动，后射击。移动一格；射击沿上下左右直线最多六格，掩体挡住射线。机器人视野为曼哈顿距离四格，掩体遮挡视线；地图已知，但视野外对手位置未知，保留最后目击情报。观众可以看全场。撞墙、抢同一格或交换位置，移动失败。命中扣一血，三血归零出局。同时归零平局；100回合后血多者赢，相同则平局。没有行动超时，慢思考不会被判输。"
+      },
+      "robots": {
+        "A": {
+          "x": 10,
+          "y": 3,
+          "hp": 3,
+          "shots": 2,
+          "hits": 0
+        },
+        "B": {
+          "x": 3,
+          "y": 1,
+          "hp": 3,
+          "shots": 3,
+          "hits": 0
+        }
+      },
+      "calls": {
+        "A": {
+          "servers": [
+            "robot_A"
+          ],
+          "toolCounts": {
+            "join_arena": 1,
+            "observe_arena": 1,
+            "act": 41,
+            "wait_for_turn": 47
+          },
+          "shellCalls": 0
+        },
+        "B": {
+          "servers": [
+            "robot_B"
+          ],
+          "toolCounts": {
+            "join_arena": 1,
+            "observe_arena": 1,
+            "act": 41,
+            "wait_for_turn": 48
+          },
+          "shellCalls": 0
+        }
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "对手尚未现身；盲射会被中央墙挡住，先向左探近，保留上下绕行选择。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "中央掩体挡住直射；比较原地盲射与向上侦察，先靠近上侧通道，保留绕行空间。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (2, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (9, 4)"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "向左进入中央死角不易观察；对手可能走上路或下路，先沿右侧上绕掩体侦察。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "右侧三行掩体阻路；上移可绕过它，对手若向中央或下路推进，目前都无直接射线。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (2, 2)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (9, 3)"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "左侧紧邻墙，射击无效；向上绕到开阔横道，可探查上方接近或中央绕行的对手。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "比较盲射与推进，二行中央墙会截断子弹；向右扩展视野，准备从五列切入通道。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 2)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (9, 2)"
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "上方和当前横道未见敌人；向左贴近掩体，准备观察中央通道，比原地盲射更有信息收益。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "对手可能靠近上下通道；继续沿墙北侧侦察，比进入三行死角更有退路。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (4, 2)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (8, 2)"
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "下方墙阻断射线；向左进入中央通道侧翼，兼顾对手从缺口突进和从上缘绕行两种可能。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "向下被掩体封住，向右可观察中央入口；对手若守通道或绕底路，都需先获取位置再决定射击。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 2)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 2)"
+            }
+          ]
+        },
+        {
+          "round": 6,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "左侧为墙，原地射击缺少目标；下探缺口可发现中央来敌，并保留退回墙侧躲避的路线。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "中央三行入口仅有短射线且八列墙挡远射；比较上绕与下探，先下探寻找近处目标。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 3)"
+            }
+          ]
+        },
+        {
+          "round": 7,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "left",
+              "reason": "敌人在左侧缺口，可能对射、向右突进或上下躲避；左射覆盖停留与突进，双方满血可争取首个命中。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "对手在(7,3)，可能左射或移入中央；与对射相比，下移脱离射线，利用中央墙保护并观察其追击选择。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 4)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            }
+          ]
+        },
+        {
+          "round": 8,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "上一枪落空，敌人应已上下撤到墙后；向左进入缺口重新侦察，避免重复射击旧位置。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "up",
+              "reason": "失去视野仍可能隔墙近邻；对手若从中央向左追击将到(5,3)，向上盲射截击，若留右侧则中央墙继续挡弹。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (6, 3)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 9,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "left",
+              "reason": "敌人可能回探缺口，也可能守在左侧纵道等我追入；先封锁回探位置，利用上下墙保护自身，试探其节奏。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "上方截击落空，敌人更可能留在右侧或向下转移；下探五行，比返回旧交火点更能发现侧翼。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 5)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            }
+          ]
+        },
+        {
+          "round": 10,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "封口未命中，对手未立即回探；留守缺口信息不足，趁节奏变化进入左侧纵道，寻找上撤或下绕目标。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "五行可见段无人，敌人可能守三行或转到七列深处；进入中央下通道扩大视野，避开旧射线。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (6, 5)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 3)"
+            }
+          ]
+        },
+        {
+          "round": 11,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "恢复后纵道仍无敌人；对手可能向左绕走或下撤，下移打开左侧横道视野，寻找新的接触点。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "上下均有墙，盲射右方只有一格有效；右移观察七列，对手可能上撤或下绕，再按新位置攻击。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (7, 5)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 4)"
+            }
+          ]
+        },
+        {
+          "round": 12,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "下侧纵道和左侧中线已排查为空；敌人更可能绕到上侧掩体后，转向上探，避免继续深入下方空区。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "七列视野内已无目标，敌人可能躲在八列墙后或折返左侧；下移绕墙，避免直接进入上方旧伏击区。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (7, 6)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 3)"
+            }
+          ]
+        },
+        {
+          "round": 13,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "敌人可能藏在左上横道或已绕过上缘；向上离开掩体遮挡区，取得横向视野后再判断射击。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "六行近处未发现敌人，远距右射与绕墙相比信息收益低；向右越过墙边，探查东侧纵向走廊。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (8, 6)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 2)"
+            }
+          ]
+        },
+        {
+          "round": 14,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "上侧横道未见敌人，但左下仍受掩体遮挡；向左绕墙扩大搜索，同时避开中央缺口的可能盲射。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "上方有墙，右移能查看九列长走廊；对手若绕东侧可被发现，若折返中央则随后从北侧截回。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (9, 6)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 2)"
+            }
+          ]
+        },
+        {
+          "round": 15,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "下方是墙，向左越过墙角才能观察左侧纵道；兼顾敌人藏在下方和远侧绕行，先取得新视野。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "下侧和九列近段无人，敌人可能上撤或在中央西侧；上移探北侧，比向空旷底边追逐更有接敌机会。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (9, 5)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 2)"
+            }
+          ]
+        },
+        {
+          "round": 16,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "左上区域已排查，敌人可能在下缘或右侧；沿左侧纵道下探，靠墙减少来自中央的射线威胁。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "九列上方四格无敌，盲射收益低；上移到四行可打开墙后视角，防备对手在中央潜伏或沿北边迂回。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (9, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 3)"
+            }
+          ]
+        },
+        {
+          "round": 17,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "近侧仍无人，向下到中线可同时观察中央与下缘入口；比向右撞墙或盲射左侧更有效。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "四行中央可见段为空，左探会进入墙间盲区；先上移绕过八列掩体，兼顾北路敌人与中央回防。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (9, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 4)"
+            }
+          ]
+        },
+        {
+          "round": 18,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "左侧中线和纵道清空，右下掩体后仍未知；继续下绕墙角，准备切向中央下缺口，防止只追旧目击点。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "左侧墙遮住中央，原地射击无法穿透；上移打开二行横向观察，敌人若守七列或转北路都会更容易发现。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (9, 2)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 5)"
+            }
+          ]
+        },
+        {
+          "round": 19,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "右侧墙挡住通路与射线，下移越过墙角可查右下区域；同时保持对下缘接近和中央折返两种路线的关注。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "二行右侧无人，向左接近中央比射空走廊更有效；防备对手在墙后南撤或沿零行换边。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (8, 2)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 6)"
+            }
+          ]
+        },
+        {
+          "round": 20,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "左下无目标，向右贴近中央下缺口；敌人可能在右侧绕行或守缺口，先借墙角推进而非远处空射。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "八列南面掩体挡视野，向左可重查七列；对手若折返旧位置或守中路将暴露，若西撤则可从上通道追踪。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (7, 2)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 6)"
+            }
+          ]
+        },
+        {
+          "round": 21,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "上下绕行与缺口守候都仍可能；向右到纵道入口可重新观察中央，当前横射被墙阻挡不值得出枪。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "七列无人且左面封墙；下移重开中央横线，比较北边远绕与中路探查，选择更快接近西侧未知区域。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (7, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 6)"
+            }
+          ]
+        },
+        {
+          "round": 22,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "左纵道仍清空，敌人更可能在右半场；上移靠近下缺口，可观察横向通路并选择封口或穿越。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "中央横线当前无人，左射会被四列墙挡住；左移进入通道观察墙后，防备敌人从五列上下绕近。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (6, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 5)"
+            }
+          ]
+        },
+        {
+          "round": 23,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "下缺口无人，向右穿入中央取得右侧视野；敌人若上绕需继续搜索，若下绕则有机会在下一步接触。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "通道上下都是墙，敌人可能藏在五列或继续西撤；左移扩大纵向视野，比在窄口等待更能建立新情报。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (6, 5)"
+            }
+          ]
+        },
+        {
+          "round": 24,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "缺口两侧未见目标，向右进入纵道才能查上下路线；当前盲射只覆盖一格，推进的侦察收益更大。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "五列纵线无人，左侧三行墙遮挡；下移打开西侧四行视角，兼顾敌人守墙后与向南绕行两种可能。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 5)"
+            }
+          ]
+        },
+        {
+          "round": 25,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "右纵道上下无人，外侧仍被墙遮挡；下绕可打开右侧横道，也避开敌人可能从上缺口追来的射线。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "西侧四行四格范围为空，盲射只能碰运气；左移贴近墙间出口，下一步可查西侧上下区域。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (4, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 6)"
+            }
+          ]
+        },
+        {
+          "round": 26,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "右下横道无敌人，向右绕过掩体后可查右上区域；停留射击空横道收益低，移动扩大接敌范围。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "上下墙封住观察，原地等待可能与敌人错过；左移进入西侧开阔区，同时查北撤与南绕路线。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (8, 6)"
+            }
+          ]
+        },
+        {
+          "round": 27,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "上方墙遮挡近侧，敌人可能沿右侧纵道绕行；继续右移到墙外观察，兼顾上方接近和下缘折返。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "西侧近处无人，北边零行仍可能藏敌；上移检查北侧，比重复向南绕旧路线更能减少未知区域。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (9, 6)"
+            }
+          ]
+        },
+        {
+          "round": 28,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "右下清空，敌人可能在上方或中央追踪；向上沿墙外推进扩大上方视野，暂不向无目标横道盲射。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "右墙挡住中央，向上能观察北侧横线；敌人若藏在五列顶部或继续换边，需要绕到墙北面才能识别。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 2)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (9, 5)"
+            }
+          ]
+        },
+        {
+          "round": 29,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "上下纵道仍无目标，左侧被墙遮挡；上移至中线打开内侧视野，防范敌人躲在中央或向上转移。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "二行中央墙隔断射线，向右会重复旧搜索；先上移靠近北边，探查敌人是否绕零行或停在北侧掩体旁。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 1)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (9, 4)"
+            }
+          ]
+        },
+        {
+          "round": 30,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "外侧搜索未接敌，改由中线向内切入，打破绕场节奏；敌人若跟踪或守中央，可在缺口附近重新接触。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "北侧左半区未见敌人，向右接近中央顶部；相比零行远距盲射，贴墙推进能观察换边入口并保留上下躲避。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (4, 1)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (8, 4)"
+            }
+          ]
+        },
+        {
+          "round": 31,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "上下被掩体挡住，左移可观察内侧纵道；比右退或向墙开火更能发现中央转移的对手。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "右侧一行被中央墙阻挡，零行可绕过；上移打开长横线，若敌人北撤可接触，若南撤则继续跨区压缩搜索。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (4, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 4)"
+            }
+          ]
+        },
+        {
+          "round": 32,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "下缺口刚搜索过，改探上缺口；敌人可能折返左侧或绕上缘，向上能重新取得跨中央视线。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "零行近段无敌，右射只覆盖未知远端两格；推进一格能进一步看东侧，并可在接敌后侧移躲射。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 3)"
+            }
+          ]
+        },
+        {
+          "round": 33,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "上缺口没有目标，向左切入可搜索左侧墙后；若敌人跟随外圈，跨中央也能缩短截击路线。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "五列北段无敌，继续越过中央墙顶部；比回到旧通道更能检查右半北区，同时留意远距同排火力。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (6, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (6, 3)"
+            }
+          ]
+        },
+        {
+          "round": 34,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "缺口视野有限且无敌人，继续左移观察纵道；对手可能上下撤离或在左侧等待，取得视野再选择攻击方向。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "下方中央墙堵路，左右比较后选择东侧出口；敌人可能在七列下方或北边远端，右移可同时增加两处视野。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (7, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 3)"
+            }
+          ]
+        },
+        {
+          "round": 35,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "纵道未见敌人，改从中线左切而不重复上绕；可查左侧掩体后，也能截住从下路回转的对手。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "七列向下四格无敌，右侧边缘尚未靠近观察；向右压缩东侧未知空间，避免再次走同一中央路线。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (8, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 4)"
+            }
+          ]
+        },
+        {
+          "round": 36,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "中线可通且无人，向左进入掩体间隙观察；敌人可能藏在墙外上下侧，先切入而非重复旧纵道。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "零行东端全在射线内但无人可见，盲射不如转入九列；右移可绕开八列纵向墙，探查东边上半区。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (9, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 4)"
+            }
+          ]
+        },
+        {
+          "round": 37,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "上下都是墙，左移可打开墙外纵道视野；同时关注敌人从上侧返回或下侧绕近，避免盲守狭窄间隙。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "九列四格内无人，但射程可多覆盖两格；比较继续推进与截击，向下盲射防敌人沿东侧纵线接近或停在视野外。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 4)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 38,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "整圈搜索仍无接触，敌人可能保持距离尾随或守在墙后；突然停步封锁来路，尝试命中从中央间隙追入的目标。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "纵向盲射未中，敌人可能避在相邻列或更南端；下移增加斜侧视野，不重复射空同一条线。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (9, 1)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            }
+          ]
+        },
+        {
+          "round": 39,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "封锁来路落空，改查上缘通道；敌人可能远侧守候或继续绕行，向上切换路线减少反复穿中央的盲区。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "东侧边缘仍可能有敌，继续直下容易重复旧路线；右移到十列，观察靠边潜伏与南侧转移两种可能。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (10, 1)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 3)"
+            }
+          ]
+        },
+        {
+          "round": 40,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "右侧墙阻断横向行动，上移可绕向上缘；对手可能守在边路或墙后，先避开重复缺口路径。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "上右边缘已在视野内且为空，向下扩大东侧覆盖；相比回中央，可排查敌人沿边潜伏或南撤。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (10, 2)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 2)"
+            }
+          ]
+        },
+        {
+          "round": 41,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "近侧横道仍空，上缘跨墙路线尚未走过；向上接近边路，可寻找远侧守候或上方绕行的敌人。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "十列近段无人，敌人可能在南侧边缘或西侧墙后；下移到三行后可继续扫东南区，保持横向躲射空间。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (10, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 1)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "final-radar-real-ai",
+      "observedAt": "2026-10-09 16:23:26",
+      "status": "running",
+      "matchId": "240f4adc-c51f-4f9b-9ae4-ad9fb0d5e992",
+      "round": 30,
+      "completedRounds": 29,
+      "winner": null,
+      "rules": {
+        "width": 13,
+        "height": 9,
+        "hp": 3,
+        "range": 6,
+        "vision": 4,
+        "radarEvery": 6,
+        "maxRounds": 100,
+        "actions": [
+          "move",
+          "shoot",
+          "wait"
+        ],
+        "directions": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "explanation": "双方每回合各交一个动作，同时结算。先移动，后射击。移动一格；射击沿上下左右直线最多六格，掩体挡住射线。机器人视野为曼哈顿距离四格，掩体遮挡视线；地图已知，但视野外对手位置未知，保留最后目击情报。每六回合雷达在行动前短暂公布对手当前坐标，不公布动作或血量。观众可以看全场。撞墙、抢同一格或交换位置，移动失败。命中扣一血，三血归零出局。同时归零平局；100回合后血多者赢，相同则平局。没有行动超时，慢思考不会被判输。"
+      },
+      "robots": {
+        "A": {
+          "x": 4,
+          "y": 4,
+          "hp": 2,
+          "shots": 10,
+          "hits": 1
+        },
+        "B": {
+          "x": 5,
+          "y": 3,
+          "hp": 2,
+          "shots": 8,
+          "hits": 1
+        }
+      },
+      "calls": {
+        "A": {
+          "servers": [
+            "robot_A"
+          ],
+          "toolCounts": {
+            "join_arena": 1,
+            "observe_arena": 0,
+            "act": 29,
+            "wait_for_turn": 31
+          },
+          "shellCalls": 0
+        },
+        "B": {
+          "servers": [
+            "robot_B"
+          ],
+          "toolCounts": {
+            "join_arena": 1,
+            "observe_arena": 0,
+            "act": 29,
+            "wait_for_turn": 32
+          },
+          "shellCalls": 0
+        }
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "对手可能从上下通道接近；中央掩体挡住直射，先向右侦察并保留转向余地。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "对手可能向中路推进或绕上下通道；中墙挡住直射，先靠近掩体取得观察位置。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (9, 4)"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "尚未发现对手，可能绕上路或下路；继续靠近中央屏障，利用掩体安全缩短距离。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "继续逼近中墙；对手即使从上下绕来，本格仍受侧面掩体保护，盲射中路暂时无收益。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (4, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (8, 4)"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "左右射线被中墙切断，向内侧移动可同时观察上下入口；比原地等待更容易发现绕行对手。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "中央直射被墙阻断；对手可能继续绕路或守出口，先进入墙边位置观察两条通道。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 4)"
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "对手可能守在墙后或走下路；先探上方缺口，当前未见同列敌人，移动比无目标射击更有信息收益。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "对手可能在中央另一侧守候或绕下路；转入上方缺口，借两侧掩体探查并避开中央墙。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 3)"
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "left",
+              "reason": "敌人在缺口对面，左侧退路是墙；横射可覆盖其原地开火或向缺口推进，若上下闪避则再调整追踪。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "对手在缺口对面，右侧被墙封住；若原地射击或向左推进都会中弹，上下闪避则脱离射线，先压制通道。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "hit",
+              "text": "命中 B，造成 1 点伤害"
+            },
+            {
+              "side": "B",
+              "type": "hit",
+              "text": "命中 A，造成 1 点伤害"
+            }
+          ]
+        },
+        {
+          "round": 6,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "上轮双方各中一弹；对手可能继续对射或抢占缺口，向上脱离射线，并准备截击追入我侧的路线。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "上一轮双方互中，续射可能继续换血；退到中墙侧面躲开横射，并防备敌人推进缺口或上下闪避。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 2)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 4)"
+            }
+          ]
+        },
+        {
+          "round": 7,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "敌人最后在上缺口，可能守射或转入墙后；从下缺口改变角度，避免立刻回到其已知射线。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "对手失去视野仍可能已进入缺口；若向左追击会踏入下方纵线，若留守则被墙隔开，盲射封住追击入口。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 5)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 8,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "下缺口当前无人，敌人若守上路或转入左侧，中墙仍隔开射线；跨入缺口扩大视野，比盲射空通道更有效。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "入口盲射未命中，对手可能守缺口或改走另一通道；沿上侧掩体换路，避免反复暴露在原来的对射线上。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 1)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (6, 5)"
+            }
+          ]
+        },
+        {
+          "round": 9,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "对手可能仍在中部或正向上追踪；从顶边打开跨墙视野，检查侧翼路线，避免直接重返狭窄缺口。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "敌人可能仍在上路，也可能沿左侧纵向转移；继续跨墙争取侧翼情报，进入后立即检查第五列射线风险。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 5)"
+            }
+          ]
+        },
+        {
+          "round": 10,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "顶边近处没有对手，留守中部和沿墙北移都仍可能；向右跨过中央屏障，扩大侦察范围并寻找侧击角度。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "第五列近处均无敌人，可能向左外围撤退或绕上方；转到中行扩大左侧视野，避免在狭窄缺口空射。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (6, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 4)"
+            }
+          ]
+        },
+        {
+          "round": 11,
+          "actions": {
+            "A": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "右侧墙后仍有盲区，对手可能沿纵线伏击或登上顶边；先横射拦截顶边入口，避免贸然踏入潜在纵向火线。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "敌人可能绕过上缺口，也可能躲在左侧斜向掩体后；先横移避开旧缺口射线，并准备利用下一轮雷达选追击方向。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 4)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 12,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "雷达定位对手在(4,4)，上下均被掩体封住，只能左右移动或留守；转回左侧顶边，准备利用纵向通道截击。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "雷达定位敌人在顶端中央，可向左右边缘转移；回到第五列接近上路，中央竖墙挡住其当前纵射。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 4)"
+            }
+          ]
+        },
+        {
+          "round": 13,
+          "actions": {
+            "A": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "对手进入同一纵线，右侧是墙；留守反击或上下追击都会保持在射程内，只有左撤能脱线，向下压制其狭窄退路。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "敌人在同列上端，可能向下开火或横向闪避；横移脱离纵射，保留血量后再从侧面逼近。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 4)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 14,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "对手可从顶端向两侧移动，暂不能确认纵射是否仍在；绕到左侧开阔列，避开第四列墙并接近上方侧翼。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "下射落空说明对手从纵线左撤，可能停在中央或继续向左绕行；横移到掩体上方，准备从左侧接近而非重复盲射。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (4, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 4)"
+            }
+          ]
+        },
+        {
+          "round": 15,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "第三列已确认近处无人，敌人尚可能藏在右上方或顶边；沿空列推进，利用侧墙避免直接回到第五列纵射。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "对手可能继续向左绕墙，也可能回到中央；进入左侧开放纵线扩大视野，下一回合再按实际位置决定截击或闪避。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 3)"
+            }
+          ]
+        },
+        {
+          "round": 16,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "up",
+              "reason": "敌人沿顶边转移后再次同列；纵射覆盖其停留瞄准或向下逼近，交替使用闪避与射击避免被预判。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "对手在同列且右侧有墙，可能向上射击或向左闪避；向左脱离现有火线，同时改变它追击时需要切入的纵线。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (2, 0)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 17,
+          "actions": {
+            "A": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "横移后对手仍在原位，若向左切入我所在纵线就会被截中，若向上逼近则暂不对齐；向下预判射击，利用先移动后开火的顺序。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "对手已向左闪避，可能继续沿顶边逃走或向下切入；向上缩短距离，同时避开其当前第二列纵射。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 2)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 18,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "敌人上一轮停在顶边，可能盲射第二列或等待我横移；继续沿第三列靠近，避开其当前横纵两条火线。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "对手选择向上逼近，下一步可能继续上行或左切；我向下缩短距离，当前双方不对齐，争取在近处观察其转向。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (2, 1)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 1)"
+            }
+          ]
+        },
+        {
+          "round": 19,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "left",
+              "reason": "敌人主动下切到相邻格；横射能覆盖其开火、后撤或撞入我方位置，若纵向闪避则保持追踪寻找拦截。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "相邻对手可能立即向左开火，也可能上下闪避；向下脱离横线，改变追击方向，为下一次拦截创造错位。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (2, 2)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 20,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "敌人在左下对角，原地射击威胁不到我；向下封锁其右移进入第三列的格子，也兼顾其试图贴近我方路线。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "对手留在原位，先前追击优先缩短纵向距离；若向下追到(3,2)会进入横向射线，若左切则落空，选择向右预判截击。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 21,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "敌人上一轮未移动，可能预瞄第二行或第二列；横向拉开仍不进入这两条火线，诱使其改变位置后再截击。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "up",
+              "reason": "对手没有按先前趋势追下，可能在预判我的转向或准备左切；改向上封住(2,1)，当前错位可避免直接交换伤害。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 1)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 22,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "left",
+              "reason": "对手连续停留，可能继续守射或向上进入与我同一行；左射预封上移格，当前位置不受其原地直射威胁。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "对手改向右撤，可能继续靠墙或向下转弯；斜向跟进缩短距离，当前不进入它所在行列，保留下一步拦截机会。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 2)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 23,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "敌人刚向右逼近，下一步可能继续右移或向上对齐；向下拦截其进入第四列，侧墙也限制这格向下撤退。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "对手在错位处停留，可能预瞄我向上或向右靠近；向下绕到掩体侧面，两种预瞄射线都不会经过新位置。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 3)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            }
+          ]
+        },
+        {
+          "round": 24,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "敌人转入墙侧，可能上返或继续向下；当前没有可覆盖其下一步的射线，沿墙上沿推进可避开第三列纵射。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "up",
+              "reason": "掩体阻断对手直接向下攻击；若向左绕开会进入我的纵线，若向下靠墙仍未对齐，向上封住最直接的绕行入口。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 2)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 25,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "视野排除敌人向左或向上，较可能仍在第三列墙后；向右绕墙避开其纵射，准备从中侧截住下行路线。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "对手消失但未进入上射纵线，可能向下贴墙或向右绕行；转到掩体下侧，利用墙挡住潜在纵射并打开另一条拦截路线。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 2)"
+            }
+          ]
+        },
+        {
+          "round": 26,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "敌人可能沿第三列下行或切入中行，第五列近处已确认无人；贴墙向下绕行，掩体挡住左侧横射。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "左侧纵线已确认没有对手，北侧贴墙和右侧绕行仍可能；进入两块掩体之间，墙可挡住北侧射击，同时接近右侧出口。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (4, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 3)"
+            }
+          ]
+        },
+        {
+          "round": 27,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "敌人可能已从墙后转入中行，直接下移会撞入横射；先向下盲射封住第五列入口，拦截其右移或继续下绕。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "对手可从北侧绕到右上盲区，若沿第五列向下追来会踏入(5,4)；先横射截住入口，若它仍远离则保持掩体保护。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 28,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "盲射未发现第五列目标，敌人更可能继续沿左下方转移；进入中行获取横向视野，检查守射与下绕两种可能。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "入口拦截落空，对手可能停在北侧或绕去其他通道；前进到墙边打开上下视野，用新的目击信息替代过时位置推断。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "blocked",
+              "text": "移动受阻，停留原地"
+            },
+            {
+              "side": "B",
+              "type": "blocked",
+              "text": "移动受阻，停留原地"
+            }
+          ]
+        },
+        {
+          "round": 29,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "下移在空格受阻，推断敌人从墙后也争抢第五列入口；它可能重试右移或向左撤退，向下射击拦截重试路线。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "向(5,4)移动受阻且该格无墙，推测对手也争抢此格并留在上下盲区；若再次进入会被横射截中，若改道则我仍受掩体保护。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "final-real-ai-before-handoff",
+      "observedAt": "2026-10-09 16:28:59",
+      "status": "running",
+      "matchId": "240f4adc-c51f-4f9b-9ae4-ad9fb0d5e992",
+      "round": 44,
+      "completedRounds": 43,
+      "winner": null,
+      "rules": {
+        "width": 13,
+        "height": 9,
+        "hp": 3,
+        "range": 6,
+        "vision": 4,
+        "radarEvery": 6,
+        "maxRounds": 100,
+        "actions": [
+          "move",
+          "shoot",
+          "wait"
+        ],
+        "directions": [
+          "up",
+          "right",
+          "down",
+          "left"
+        ],
+        "explanation": "双方每回合各交一个动作，同时结算。先移动，后射击。移动一格；射击沿上下左右直线最多六格，掩体挡住射线。机器人视野为曼哈顿距离四格，掩体遮挡视线；地图已知，但视野外对手位置未知，保留最后目击情报。每六回合雷达在行动前短暂公布对手当前坐标，不公布动作或血量。观众可以看全场。撞墙、抢同一格或交换位置，移动失败。命中扣一血，三血归零出局。同时归零平局；100回合后血多者赢，相同则平局。没有行动超时，慢思考不会被判输。"
+      },
+      "robots": {
+        "A": {
+          "x": 7,
+          "y": 3,
+          "hp": 2,
+          "shots": 16,
+          "hits": 2
+        },
+        "B": {
+          "x": 4,
+          "y": 2,
+          "hp": 1,
+          "shots": 14,
+          "hits": 1
+        }
+      },
+      "calls": {
+        "A": {
+          "servers": [
+            "robot_A"
+          ],
+          "toolCounts": {
+            "join_arena": 1,
+            "observe_arena": 0,
+            "act": 44,
+            "wait_for_turn": 46
+          },
+          "shellCalls": 0
+        },
+        "B": {
+          "servers": [
+            "robot_B"
+          ],
+          "toolCounts": {
+            "join_arena": 1,
+            "observe_arena": 0,
+            "act": 43,
+            "wait_for_turn": 46
+          },
+          "shellCalls": 0
+        }
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "对手可能从上下通道接近；中央掩体挡住直射，先向右侦察并保留转向余地。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "对手可能向中路推进或绕上下通道；中墙挡住直射，先靠近掩体取得观察位置。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (9, 4)"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "尚未发现对手，可能绕上路或下路；继续靠近中央屏障，利用掩体安全缩短距离。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "继续逼近中墙；对手即使从上下绕来，本格仍受侧面掩体保护，盲射中路暂时无收益。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (4, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (8, 4)"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "左右射线被中墙切断，向内侧移动可同时观察上下入口；比原地等待更容易发现绕行对手。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "中央直射被墙阻断；对手可能继续绕路或守出口，先进入墙边位置观察两条通道。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 4)"
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "对手可能守在墙后或走下路；先探上方缺口，当前未见同列敌人，移动比无目标射击更有信息收益。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "对手可能在中央另一侧守候或绕下路；转入上方缺口，借两侧掩体探查并避开中央墙。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 3)"
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "left",
+              "reason": "敌人在缺口对面，左侧退路是墙；横射可覆盖其原地开火或向缺口推进，若上下闪避则再调整追踪。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "对手在缺口对面，右侧被墙封住；若原地射击或向左推进都会中弹，上下闪避则脱离射线，先压制通道。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "hit",
+              "text": "命中 B，造成 1 点伤害"
+            },
+            {
+              "side": "B",
+              "type": "hit",
+              "text": "命中 A，造成 1 点伤害"
+            }
+          ]
+        },
+        {
+          "round": 6,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "上轮双方各中一弹；对手可能继续对射或抢占缺口，向上脱离射线，并准备截击追入我侧的路线。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "上一轮双方互中，续射可能继续换血；退到中墙侧面躲开横射，并防备敌人推进缺口或上下闪避。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 2)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 4)"
+            }
+          ]
+        },
+        {
+          "round": 7,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "敌人最后在上缺口，可能守射或转入墙后；从下缺口改变角度，避免立刻回到其已知射线。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "对手失去视野仍可能已进入缺口；若向左追击会踏入下方纵线，若留守则被墙隔开，盲射封住追击入口。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (7, 5)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 8,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "下缺口当前无人，敌人若守上路或转入左侧，中墙仍隔开射线；跨入缺口扩大视野，比盲射空通道更有效。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "入口盲射未命中，对手可能守缺口或改走另一通道；沿上侧掩体换路，避免反复暴露在原来的对射线上。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 1)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (6, 5)"
+            }
+          ]
+        },
+        {
+          "round": 9,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "对手可能仍在中部或正向上追踪；从顶边打开跨墙视野，检查侧翼路线，避免直接重返狭窄缺口。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "敌人可能仍在上路，也可能沿左侧纵向转移；继续跨墙争取侧翼情报，进入后立即检查第五列射线风险。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 5)"
+            }
+          ]
+        },
+        {
+          "round": 10,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "顶边近处没有对手，留守中部和沿墙北移都仍可能；向右跨过中央屏障，扩大侦察范围并寻找侧击角度。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "第五列近处均无敌人，可能向左外围撤退或绕上方；转到中行扩大左侧视野，避免在狭窄缺口空射。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (6, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 4)"
+            }
+          ]
+        },
+        {
+          "round": 11,
+          "actions": {
+            "A": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "右侧墙后仍有盲区，对手可能沿纵线伏击或登上顶边；先横射拦截顶边入口，避免贸然踏入潜在纵向火线。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "敌人可能绕过上缺口，也可能躲在左侧斜向掩体后；先横移避开旧缺口射线，并准备利用下一轮雷达选追击方向。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 4)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 12,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "雷达定位对手在(4,4)，上下均被掩体封住，只能左右移动或留守；转回左侧顶边，准备利用纵向通道截击。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "雷达定位敌人在顶端中央，可向左右边缘转移；回到第五列接近上路，中央竖墙挡住其当前纵射。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 4)"
+            }
+          ]
+        },
+        {
+          "round": 13,
+          "actions": {
+            "A": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "对手进入同一纵线，右侧是墙；留守反击或上下追击都会保持在射程内，只有左撤能脱线，向下压制其狭窄退路。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "敌人在同列上端，可能向下开火或横向闪避；横移脱离纵射，保留血量后再从侧面逼近。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 4)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 14,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "对手可从顶端向两侧移动，暂不能确认纵射是否仍在；绕到左侧开阔列，避开第四列墙并接近上方侧翼。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "下射落空说明对手从纵线左撤，可能停在中央或继续向左绕行；横移到掩体上方，准备从左侧接近而非重复盲射。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (4, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 4)"
+            }
+          ]
+        },
+        {
+          "round": 15,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "第三列已确认近处无人，敌人尚可能藏在右上方或顶边；沿空列推进，利用侧墙避免直接回到第五列纵射。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "对手可能继续向左绕墙，也可能回到中央；进入左侧开放纵线扩大视野，下一回合再按实际位置决定截击或闪避。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 0)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 3)"
+            }
+          ]
+        },
+        {
+          "round": 16,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "up",
+              "reason": "敌人沿顶边转移后再次同列；纵射覆盖其停留瞄准或向下逼近，交替使用闪避与射击避免被预判。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "对手在同列且右侧有墙，可能向上射击或向左闪避；向左脱离现有火线，同时改变它追击时需要切入的纵线。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (2, 0)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 17,
+          "actions": {
+            "A": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "横移后对手仍在原位，若向左切入我所在纵线就会被截中，若向上逼近则暂不对齐；向下预判射击，利用先移动后开火的顺序。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "对手已向左闪避，可能继续沿顶边逃走或向下切入；向上缩短距离，同时避开其当前第二列纵射。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 2)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 18,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "敌人上一轮停在顶边，可能盲射第二列或等待我横移；继续沿第三列靠近，避开其当前横纵两条火线。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "对手选择向上逼近，下一步可能继续上行或左切；我向下缩短距离，当前双方不对齐，争取在近处观察其转向。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (2, 1)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 1)"
+            }
+          ]
+        },
+        {
+          "round": 19,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "left",
+              "reason": "敌人主动下切到相邻格；横射能覆盖其开火、后撤或撞入我方位置，若纵向闪避则保持追踪寻找拦截。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "相邻对手可能立即向左开火，也可能上下闪避；向下脱离横线，改变追击方向，为下一次拦截创造错位。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (2, 2)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 20,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "敌人在左下对角，原地射击威胁不到我；向下封锁其右移进入第三列的格子，也兼顾其试图贴近我方路线。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "对手留在原位，先前追击优先缩短纵向距离；若向下追到(3,2)会进入横向射线，若左切则落空，选择向右预判截击。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 21,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "敌人上一轮未移动，可能预瞄第二行或第二列；横向拉开仍不进入这两条火线，诱使其改变位置后再截击。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "up",
+              "reason": "对手没有按先前趋势追下，可能在预判我的转向或准备左切；改向上封住(2,1)，当前错位可避免直接交换伤害。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 1)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 22,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "left",
+              "reason": "对手连续停留，可能继续守射或向上进入与我同一行；左射预封上移格，当前位置不受其原地直射威胁。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "对手改向右撤，可能继续靠墙或向下转弯；斜向跟进缩短距离，当前不进入它所在行列，保留下一步拦截机会。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 2)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 23,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "敌人刚向右逼近，下一步可能继续右移或向上对齐；向下拦截其进入第四列，侧墙也限制这格向下撤退。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "对手在错位处停留，可能预瞄我向上或向右靠近；向下绕到掩体侧面，两种预瞄射线都不会经过新位置。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 3)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            }
+          ]
+        },
+        {
+          "round": 24,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "敌人转入墙侧，可能上返或继续向下；当前没有可覆盖其下一步的射线，沿墙上沿推进可避开第三列纵射。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "up",
+              "reason": "掩体阻断对手直接向下攻击；若向左绕开会进入我的纵线，若向下靠墙仍未对齐，向上封住最直接的绕行入口。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 2)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 25,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "视野排除敌人向左或向上，较可能仍在第三列墙后；向右绕墙避开其纵射，准备从中侧截住下行路线。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "对手消失但未进入上射纵线，可能向下贴墙或向右绕行；转到掩体下侧，利用墙挡住潜在纵射并打开另一条拦截路线。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 2)"
+            }
+          ]
+        },
+        {
+          "round": 26,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "敌人可能沿第三列下行或切入中行，第五列近处已确认无人；贴墙向下绕行，掩体挡住左侧横射。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "左侧纵线已确认没有对手，北侧贴墙和右侧绕行仍可能；进入两块掩体之间，墙可挡住北侧射击，同时接近右侧出口。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (4, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 3)"
+            }
+          ]
+        },
+        {
+          "round": 27,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "敌人可能已从墙后转入中行，直接下移会撞入横射；先向下盲射封住第五列入口，拦截其右移或继续下绕。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "对手可从北侧绕到右上盲区，若沿第五列向下追来会踏入(5,4)；先横射截住入口，若它仍远离则保持掩体保护。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 28,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "盲射未发现第五列目标，敌人更可能继续沿左下方转移；进入中行获取横向视野，检查守射与下绕两种可能。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "入口拦截落空，对手可能停在北侧或绕去其他通道；前进到墙边打开上下视野，用新的目击信息替代过时位置推断。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "blocked",
+              "text": "移动受阻，停留原地"
+            },
+            {
+              "side": "B",
+              "type": "blocked",
+              "text": "移动受阻，停留原地"
+            }
+          ]
+        },
+        {
+          "round": 29,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "下移在空格受阻，推断敌人从墙后也争抢第五列入口；它可能重试右移或向左撤退，向下射击拦截重试路线。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "向(5,4)移动受阻且该格无墙，推测对手也争抢此格并留在上下盲区；若再次进入会被横射截中，若改道则我仍受掩体保护。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 30,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "left",
+              "reason": "雷达确认对手在(5,3)，可能预瞄下方入口或准备追来；先向左拉开，避开其纵射，并让追击路线进入更长的横向射程。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "雷达确认敌人在第四列中行，上下皆墙，只能左右转移；先向上绕其左侧，避免直接踏入它可能预瞄的右方入口。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (5, 2)"
+            }
+          ]
+        },
+        {
+          "round": 31,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "对手未出现在横向通道，可能继续伏击入口或退向北侧；贴着左侧掩体向上绕行，墙会挡住来自右侧缺口的横射。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "敌人可守在中行或向左退出，向左绕行能接近另一侧；第四列的侧墙阻断其当前纵向射击。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 2)"
+            }
+          ]
+        },
+        {
+          "round": 32,
+          "actions": {
+            "A": {
+              "action": "shoot",
+              "direction": "up",
+              "reason": "对手两步内可从(5,3)绕到(4,2)，再向左就进入上方纵线；若仍守右侧则墙挡射击，先封住绕墙追击的出口。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "继续绕到左侧观察墙后；敌人若仍守中行可从侧面逼近，若已左撤则下一轮根据新视野调整，避免沿旧入口反复试探。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 2)"
+            },
+            {
+              "side": "A",
+              "type": "hit",
+              "text": "命中 B，造成 1 点伤害"
+            }
+          ]
+        },
+        {
+          "round": 33,
+          "actions": {
+            "A": {
+              "action": "shoot",
+              "direction": "up",
+              "reason": "绕墙预判命中，现为两血对一血；对手若原地反击或沿纵线移动会被击败，若横向闪避则脱线，继续封住当前纵线争取结束比赛。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "left",
+              "reason": "敌人已抢占第三列并命中，我仅剩一血，不能继续换血；横移躲开纵射，同时观察它是否追向左侧。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (2, 2)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 34,
+          "actions": {
+            "A": {
+              "action": "shoot",
+              "direction": "left",
+              "reason": "对手向左闪避到(2,2)，若向下找射击角度会进入横线，若继续退向左上则暂时安全；向左拦截其纵向接近，保持血量优势。"
+            },
+            "B": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "敌人可能向左追入第二列，也可能上移对齐；当前处于对角安全格，向下预射拦截其左侧追击，避免冒险进入现有火线。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 35,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "down",
+              "reason": "一血对手在错位处停留，可能预瞄我向上或向左进入射线；向下拉开避开两种伏击，同时诱导它继续追近。"
+            },
+            "B": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "敌人继续停留，可能守射左侧入口后转而上移；改封第二行的上移格，保持对角位置不承受原地射击。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (3, 4)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            }
+          ]
+        },
+        {
+          "round": 36,
+          "actions": {
+            "A": {
+              "action": "shoot",
+              "direction": "up",
+              "reason": "对手仍在(2,2)，若向右对齐纵线即可被截中，若向下追近则保持错位；向上预判其重新寻找射击角度的路线。"
+            },
+            "B": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "敌人下移至中行，可能向左对齐第二列或继续绕墙；向下射击覆盖其左移格，当前仍不在它的直线火力内。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 37,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "down",
+              "reason": "敌人守在第三列中行，可能预瞄该列或横行；下移仍保持对角，不进入其当前射线，同时缩短拦截距离。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "对手连续守在错位处，直接靠近可能进入预瞄线；向右进入掩体间换位，脱离原来的诱击关系，并寻找新的绕行角度。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (4, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (2, 3)"
+            }
+          ]
+        },
+        {
+          "round": 38,
+          "actions": {
+            "A": {
+              "action": "shoot",
+              "direction": "left",
+              "reason": "对手开始从(2,2)下行到(2,3)，若继续向下便进入第四行射线，若向右绕墙仍错位；向左预判截击其连续下行。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "敌人回到上下封闭的第四列，只能左右走；右移至墙角仍避开它的中行横射，逼近其左侧出口。"
+            }
+          },
+          "events": [
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 3)"
+            },
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 39,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "down",
+              "reason": "敌人未从左出口出现，仍可能守在墙后或右移；向下盲射封住其左返进入第三列的格子，避免贸然踏入中行。"
+            },
+            "A": {
+              "action": "shoot",
+              "direction": "left",
+              "reason": "对手没有进入第四行，消失位置可能是墙后的(3,3)或退回北侧；若绕墙向下就会落在(3,4)，继续封住该出口，不走进可能的纵向伏击。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "miss",
+              "text": "射击落空"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射击落空"
+            }
+          ]
+        },
+        {
+          "round": 40,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "左侧出口连续未有人进入，对手可能守墙后或退北；向右换位避开左侧可能的纵射，利用当前距离打开新的观察位置。"
+            },
+            "B": {
+              "action": "move",
+              "direction": "up",
+              "reason": "敌人可能仍守中行，也可能从第五列上绕；先到上方开阔行观察，避免以一血踏进中行横射。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 4)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (3, 2)"
+            }
+          ]
+        },
+        {
+          "round": 41,
+          "actions": {
+            "A": {
+              "action": "move",
+              "direction": "up",
+              "reason": "第五列视野内无人，对手更可能在左侧掩体后或北部；向上进入缺口，左侧墙挡住横射，准备根据新雷达重新选取拦截角度。"
+            },
+            "B": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "敌人可能从第五列上绕到第二行，也可能仍在中墙后；横射预封上绕出口，当前位置没有已知直接威胁。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (5, 3)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            }
+          ]
+        },
+        {
+          "round": 42,
+          "actions": {
+            "B": {
+              "action": "shoot",
+              "direction": "right",
+              "reason": "雷达确认敌人在第五列上缺口，上移即可进入我的横射；它也可能右绕或下退，继续封上方出口可争取无伤命中。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "雷达定位对手在(3,2)，上移会进入其潜在横射线；向右穿过缺口，借墙挡北侧火力，并准备截击它从第五列追入的路线。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (6, 3)"
+            },
+            {
+              "side": "B",
+              "type": "miss",
+              "text": "射线被掩体挡住"
+            }
+          ]
+        },
+        {
+          "round": 43,
+          "actions": {
+            "B": {
+              "action": "move",
+              "direction": "right",
+              "reason": "敌人未上移入射线，可能守缺口、下退或右绕；向墙上沿接近仍避开其已知射线，扩大对第五列的观察。"
+            },
+            "A": {
+              "action": "move",
+              "direction": "right",
+              "reason": "缺口左侧出口没有对手，它可能留在北部预瞄或继续绕墙；移到右侧墙边，离开狭窄中央格并保留上下闪避空间。"
+            }
+          },
+          "events": [
+            {
+              "side": "A",
+              "type": "move",
+              "text": "移动到 (7, 3)"
+            },
+            {
+              "side": "B",
+              "type": "move",
+              "text": "移动到 (4, 2)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

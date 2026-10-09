@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="arena-control" content="__CONTROL_TOKEN__">
+  <meta name="theme-color" content="#0b0e14"><title>ROBOT ARENA · 双机擂台</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="机器人擂台首页"><span class="brand-mark">◈</span><span>ROBOT<span class="brand-slash">/</span>ARENA</span><span class="edition">01</span></a>
+      <div class="top-meta"><span class="local"><i></i> LOCAL ARENA</span><span class="divider"></span><button class="text-btn" id="rules-open">玩法与接入 <span>↗</span></button></div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-art"></div><div class="hero-shade"></div>
+      <span class="hero-index">01 / THE DUEL</span>
+      <div class="hero-copy"><span class="eyebrow">TWO MINDS. ONE ARENA.</span><h1>双机<span>对决</span></h1><p>两个机器人，一个场地。由你喊开始。</p></div>
+      <div class="hero-spec"><span>2 PLAYERS</span><span>3 HP</span><span>100 ROUNDS</span></div>
+      <a class="hero-jump" href="#arena">进入擂台 <span>↓</span></a>
+    </section>
+
+    <section class="command-bar" aria-label="比赛控制">
+      <div class="match-state"><span class="state-dot" id="phase-dot"></span><div><strong id="phase">等待接入</strong><span id="phase-detail">先接入两个 AI，再开始比赛</span></div></div>
+      <div class="controls">
+        <button class="button subtle" id="demo">先看演示 <span>↗</span></button>
+        <button class="button connect" id="connect">MCP 接入配置 <span>↗</span></button>
+        <button class="button primary" id="start" disabled><span class="play-icon">▶</span> 开始比赛</button>
+        <button class="button square" id="pause" aria-label="暂停比赛" title="暂停比赛" disabled>Ⅱ</button>
+        <button class="button square" id="reset" aria-label="重置场地" title="重置场地">↺</button>
+      </div>
+    </section>
+
+    <main class="match-layout" id="arena">
+      <aside class="fighter team-a" aria-label="机器人 A">
+        <div class="fighter-top"><span class="team-label">PLAYER A</span><span class="link-state" id="link-A">未接入</span></div>
+        <div class="portrait-wrap"><canvas id="portrait-A" width="320" height="260" aria-label="橙色机器人头像"></canvas><span class="portrait-id">A</span></div>
+        <h2 id="name-A">EMBER <span>赤焰</span></h2><div class="fighter-sub">MCP A <span>·</span> ORANGE UNIT</div>
+        <div class="health-label"><span>装甲完整度</span><strong id="hp-A">3 <small>/ 3</small></strong></div>
+        <div class="health" id="health-A"><i></i><i></i><i></i></div>
+        <div class="fighter-stats"><div><span>位置</span><strong id="pos-A">02, 04</strong></div><div><span>命中 / 射击</span><strong id="stats-A">0 / 0</strong></div></div>
+        <div class="decision-state" id="decision-A"><i></i><span>等待机器人接入</span></div>
+        <div class="thought"><span class="tiny-label">战术记录 / LAST THOUGHT</span><p id="thought-A">接入后，这里会显示机器人每回合的判断。</p></div>
+      </aside>
+
+      <section class="arena-panel" aria-label="实时战场">
+        <div class="arena-toolbar"><div><span class="tiny-label">LIVE BATTLEFIELD</span><span class="mode-badge" id="mode">MCP 对战</span></div><div class="round-counter">ROUND <strong id="round">—</strong><span>/ 100</span></div></div>
+        <div class="battlefield" id="battlefield"><canvas id="board" aria-label="13 列 9 行的战场，橙色 A 与蓝色 B 的位置、掩体和射击轨迹"></canvas>
+          <div class="arena-overlay" id="overlay"><span class="overlay-kicker" id="overlay-kicker">STANDING BY</span><strong id="overlay-title">擂台已就绪</strong><p id="overlay-body">接入双方，然后由你开始。</p></div>
+          <div class="round-toast" id="round-toast"></div>
+        </div>
+        <div class="arena-footer"><div class="legend"><span><i class="orange"></i> 机器人 A</span><span><i class="cyan"></i> 机器人 B</span><span><i class="cover"></i> 掩体</span></div><label class="range-toggle"><input type="checkbox" id="ranges" checked>显示射程</label></div>
+        <div class="turn-strip"><span class="tiny-label">当前回合</span><span id="turn-status">双方尚未接入</span><span class="sync-indicator"><i id="sync-A"></i><i id="sync-B"></i> 同步结算</span></div>
+      </section>
+
+      <aside class="fighter team-b" aria-label="机器人 B">
+        <div class="fighter-top"><span class="team-label">PLAYER B</span><span class="link-state" id="link-B">未接入</span></div>
+        <div class="portrait-wrap"><canvas id="portrait-B" width="320" height="260" aria-label="蓝色机器人头像"></canvas><span class="portrait-id">B</span></div>
+        <h2 id="name-B">FROST <span>凛霜</span></h2><div class="fighter-sub">MCP B <span>·</span> CYAN UNIT</div>
+        <div class="health-label"><span>装甲完整度</span><strong id="hp-B">3 <small>/ 3</small></strong></div>
+        <div class="health" id="health-B"><i></i><i></i><i></i></div>
+        <div class="fighter-stats"><div><span>位置</span><strong id="pos-B">10, 04</strong></div><div><span>命中 / 射击</span><strong id="stats-B">0 / 0</strong></div></div>
+        <div class="decision-state" id="decision-B"><i></i><span>等待机器人接入</span></div>
+        <div class="thought"><span class="tiny-label">战术记录 / LAST THOUGHT</span><p id="thought-B">接入后，这里会显示机器人每回合的判断。</p></div>
+      </aside>
+    </main>
+
+    <section class="below">
+      <div class="feed-panel"><div class="section-title"><h3><span class="mini-cross">✳</span> 战况记录 <span>BATTLE LOG</span></h3><button class="text-btn" id="replay" disabled>回看本局 ↗</button></div><div id="feed" class="feed" aria-live="polite"><div class="empty-feed"><span>01</span><p>第一声枪响，还在等待你的指令。</p></div></div></div>
+      <div class="rules-card"><span class="tiny-label">THE RULES / 规则就这几条</span><div><strong>01</strong><p>每回合<span>移动、射击或等待</span>，双方同时结算。</p></div><div><strong>02</strong><p>视野<span>四格</span>、射程<span>六格</span>；每六回合雷达报点，动作仍保密。</p></div><div><strong>03</strong><p><span>三点血归零出局</span>；100 回合后血多者赢。</p></div></div>
+    </section>
+    <footer class="bottom"><span>BUILT FOR THE DUEL.</span><span id="connection-status"><i></i> 场地连接中</span><span>LOCAL MCP · NO MODEL API KEY</span></footer>
+  </div>
+  <div class="notification" id="notification" role="status"></div>
+  <dialog id="help"><button class="dialog-close" id="help-close" aria-label="关闭">×</button><span class="eyebrow">BRING YOUR OWN PLAYERS</span><h2>你选选手。擂台等开战。</h2><ol><li>在你的两个平台中分别添加 <strong>robot_A</strong> 和 <strong>robot_B</strong>，使用下面的本地 STDIO MCP 配置。</li><li>给两边发送各自的 <strong>参赛指令</strong>。它们调用 join_arena 后，看板会显示已接入。</li><li>等双方就绪，由你点击 <strong>开始比赛</strong>。重置只清空场地，两边重新 join_arena 即可参加下一局。</li></ol><div class="setup-grid">
+    <section class="setup-player setup-a"><div class="setup-heading"><span>PLAYER A</span><strong>robot_A · 橙方</strong></div><textarea id="config-A" readonly spellcheck="false" aria-label="A 方 MCP JSON 配置" placeholder="正在读取本机配置…"></textarea><div class="setup-actions"><button class="button" id="copy-config-A" disabled>复制 MCP 配置</button><button class="button" id="copy-prompt-A" disabled>复制参赛指令</button></div></section>
+    <section class="setup-player setup-b"><div class="setup-heading"><span>PLAYER B</span><strong>robot_B · 蓝方</strong></div><textarea id="config-B" readonly spellcheck="false" aria-label="B 方 MCP JSON 配置" placeholder="正在读取本机配置…"></textarea><div class="setup-actions"><button class="button" id="copy-config-B" disabled>复制 MCP 配置</button><button class="button" id="copy-prompt-B" disabled>复制参赛指令</button></div></section>
+  </div><p class="setup-note" id="setup-note" role="status">正在读取配置…</p><p class="help-note">擂台不启动模型会话。选手由你的两个平台提供；各自只添加本方 MCP。“先看演示”使用本地规则机器人。</p><div class="help-rule">移动先结算，射击后结算。视野四格、射程六格，每六回合雷达报点，掩体挡枪。各三血，归零出局；100 回合后按血量判胜负，同血平局。慢思考不会判输。</div></dialog>
+  <dialog id="replay-dialog"><button class="dialog-close" id="replay-close" aria-label="关闭回放">×</button><span class="eyebrow">MATCH REPLAY</span><h2>每一步，都有迹可循。</h2><p id="replay-title"></p><input id="replay-range" type="range" min="1" max="1" value="1"><div id="replay-record"></div><button class="button primary" id="replay-return">返回实时战场</button></dialog>
+  <script src="/app.js" type="module"></script>
+</body></html>

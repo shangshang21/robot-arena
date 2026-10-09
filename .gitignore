@@ -1,0 +1,14 @@
+# Local runtime credentials, logs and generated machine-specific configuration.
+/work/
+/MCP-A.json
+/MCP-B.json
+connection.json
+server.pid
+*.log
+*.jsonl
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+/.github/workflows/

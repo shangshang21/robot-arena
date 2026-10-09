@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "robot_B": {
+      "command": "node",
+      "args": ["C:/path/to/robot-arena/mcp-robot.mjs", "--side", "B"]
+    }
+  }
+}

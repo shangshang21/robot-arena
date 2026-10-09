@@ -1,0 +1,1753 @@
+{
+  "capturedAt": "2026-10-09T10:25:42.124Z",
+  "source": "Persisted local round history for the actual Antigravity vs WorkBuddy match; final state was also observed through the spectator state endpoint.",
+  "matchId": "0757126c-8ecf-409c-8a96-bd3a33f7651c",
+  "status": "finished",
+  "winner": "A",
+  "endReason": "对手血量归零",
+  "completedRounds": 14,
+  "players": {
+    "A": {
+      "side": "A",
+      "name": "EMBER/Antigravity",
+      "x": 4,
+      "y": 4,
+      "hp": 1,
+      "facing": "right",
+      "ready": true,
+      "lastSeen": 1791541320233,
+      "thought": "对手可能从 (5, 4) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方预测对手位于射程辐射区 (1 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+      "shots": 6,
+      "hits": 3,
+      "moves": 8
+    },
+    "B": {
+      "side": "B",
+      "name": "FROST/WorkBuddy",
+      "x": 5,
+      "y": 4,
+      "hp": 0,
+      "facing": "left",
+      "ready": true,
+      "lastSeen": 1791541320542,
+      "thought": "目视确认敌在4,4，直线无遮挡，开枪",
+      "shots": 5,
+      "hits": 2,
+      "moves": 9
+    }
+  },
+  "history": [
+    {
+      "round": 1,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 2,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541010988,
+          "thought": "",
+          "shots": 0,
+          "hits": 0,
+          "moves": 0
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 10,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541057083,
+          "thought": "",
+          "shots": 0,
+          "hits": 0,
+          "moves": 0
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 3,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541010988,
+          "thought": "???????????;?????? (3, 4) ??????,????????????????",
+          "shots": 0,
+          "hits": 0,
+          "moves": 1
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 9,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541057083,
+          "thought": "距离8格超出射程，射击无意义。先推进到(9,4)，卡住通往(8,4)掩体走廊的入口，A若穿缺口会先暴露在我射线上。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 1
+        }
+      },
+      "actions": {
+        "A": {
+          "action": "move",
+          "direction": "right",
+          "reason": "???????????;?????? (3, 4) ??????,????????????????"
+        },
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "距离8格超出射程，射击无意义。先推进到(9,4)，卡住通往(8,4)掩体走廊的入口，A若穿缺口会先暴露在我射线上。"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 2,
+            "y": 4
+          },
+          "to": {
+            "x": 3,
+            "y": 4
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 10,
+            "y": 4
+          },
+          "to": {
+            "x": 9,
+            "y": 4
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (3, 4)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (9, 4)"
+        }
+      ],
+      "timestamp": 1791541057083
+    },
+    {
+      "round": 2,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 3,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541181387,
+          "thought": "???????????;?????? (3, 4) ??????,????????????????",
+          "shots": 0,
+          "hits": 0,
+          "moves": 1
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 9,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541134215,
+          "thought": "距离8格超出射程，射击无意义。先推进到(9,4)，卡住通往(8,4)掩体走廊的入口，A若穿缺口会先暴露在我射线上。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 1
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541181387,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 2
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 8,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541134215,
+          "thought": "推进到(8,4)咽喉位：左邻x=6竖墙的y=4空缺口，上下分别控制y=3/y=5两个缺口射线。A从任一缺口进入即落入我射程。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 2
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "推进到(8,4)咽喉位：左邻x=6竖墙的y=4空缺口，上下分别控制y=3/y=5两个缺口射线。A从任一缺口进入即落入我射程。"
+        },
+        "A": {
+          "action": "move",
+          "direction": "right",
+          "reason": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 3,
+            "y": 4
+          },
+          "to": {
+            "x": 4,
+            "y": 4
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 9,
+            "y": 4
+          },
+          "to": {
+            "x": 8,
+            "y": 4
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (4, 4)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (8, 4)"
+        }
+      ],
+      "timestamp": 1791541181387
+    },
+    {
+      "round": 3,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541306635,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 2
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 8,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541311123,
+          "thought": "推进到(8,4)咽喉位：左邻x=6竖墙的y=4空缺口，上下分别控制y=3/y=5两个缺口射线。A从任一缺口进入即落入我射程。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 2
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541306635,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (5, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 3
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541311123,
+          "thought": "移至(7,4)：卡咽喉守缺口",
+          "shots": 0,
+          "hits": 0,
+          "moves": 3
+        }
+      },
+      "actions": {
+        "A": {
+          "action": "move",
+          "direction": "right",
+          "reason": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (5, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。"
+        },
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "移至(7,4)：卡咽喉守缺口"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 4,
+            "y": 4
+          },
+          "to": {
+            "x": 5,
+            "y": 4
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 8,
+            "y": 4
+          },
+          "to": {
+            "x": 7,
+            "y": 4
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (5, 4)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (7, 4)"
+        }
+      ],
+      "timestamp": 1791541311123
+    },
+    {
+      "round": 4,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541311170,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (5, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 3
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541311854,
+          "thought": "移至(7,4)：卡咽喉守缺口",
+          "shots": 0,
+          "hits": 0,
+          "moves": 3
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541311170,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 left 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 4
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 8,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541311854,
+          "thought": "移至(8,4)：卡咽喉守缺口",
+          "shots": 0,
+          "hits": 0,
+          "moves": 4
+        }
+      },
+      "actions": {
+        "A": {
+          "action": "move",
+          "direction": "left",
+          "reason": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 left 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。"
+        },
+        "B": {
+          "action": "move",
+          "direction": "right",
+          "reason": "移至(8,4)：卡咽喉守缺口"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 5,
+            "y": 4
+          },
+          "to": {
+            "x": 4,
+            "y": 4
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 7,
+            "y": 4
+          },
+          "to": {
+            "x": 8,
+            "y": 4
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (4, 4)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (8, 4)"
+        }
+      ],
+      "timestamp": 1791541312027
+    },
+    {
+      "round": 5,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541312075,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 left 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 4
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 8,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541312387,
+          "thought": "移至(8,4)：卡咽喉守缺口",
+          "shots": 0,
+          "hits": 0,
+          "moves": 4
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541312075,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (5, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541312387,
+          "thought": "移至(7,4)：卡咽喉守缺口",
+          "shots": 0,
+          "hits": 0,
+          "moves": 5
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "移至(7,4)：卡咽喉守缺口"
+        },
+        "A": {
+          "action": "move",
+          "direction": "right",
+          "reason": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (5, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 4,
+            "y": 4
+          },
+          "to": {
+            "x": 5,
+            "y": 4
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 8,
+            "y": 4
+          },
+          "to": {
+            "x": 7,
+            "y": 4
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (5, 4)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (7, 4)"
+        }
+      ],
+      "timestamp": 1791541312931
+    },
+    {
+      "round": 6,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541312977,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (5, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541313288,
+          "thought": "移至(7,4)：卡咽喉守缺口",
+          "shots": 0,
+          "hits": 0,
+          "moves": 5
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541312977,
+          "thought": "对手可能从 (7, 4) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方向 left 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 6
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 5,
+          "hp": 3,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791541313288,
+          "thought": "移至(7,5)：向敌方位逼近",
+          "shots": 0,
+          "hits": 0,
+          "moves": 6
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "down",
+          "reason": "移至(7,5)：向敌方位逼近"
+        },
+        "A": {
+          "action": "move",
+          "direction": "left",
+          "reason": "对手可能从 (7, 4) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方向 left 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 5,
+            "y": 4
+          },
+          "to": {
+            "x": 4,
+            "y": 4
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 7,
+            "y": 4
+          },
+          "to": {
+            "x": 7,
+            "y": 5
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (4, 4)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (7, 5)"
+        }
+      ],
+      "timestamp": 1791541313833
+    },
+    {
+      "round": 7,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541313849,
+          "thought": "对手可能从 (7, 4) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方向 left 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 6
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 5,
+          "hp": 3,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791541314190,
+          "thought": "移至(7,5)：向敌方位逼近",
+          "shots": 0,
+          "hits": 0,
+          "moves": 6
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 3,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541313849,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 left 转移至 (3, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 7
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 5,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541314190,
+          "thought": "移至(6,5)：向敌方位逼近",
+          "shots": 0,
+          "hits": 0,
+          "moves": 7
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "移至(6,5)：向敌方位逼近"
+        },
+        "A": {
+          "action": "move",
+          "direction": "left",
+          "reason": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 left 转移至 (3, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 4,
+            "y": 4
+          },
+          "to": {
+            "x": 3,
+            "y": 4
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 7,
+            "y": 5
+          },
+          "to": {
+            "x": 6,
+            "y": 5
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (3, 4)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (6, 5)"
+        }
+      ],
+      "timestamp": 1791541314742
+    },
+    {
+      "round": 8,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 3,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541314789,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 left 转移至 (3, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 7
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 5,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541315099,
+          "thought": "移至(6,5)：向敌方位逼近",
+          "shots": 0,
+          "hits": 0,
+          "moves": 7
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541314789,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 5,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541315099,
+          "thought": "移至(5,5)：向敌方位逼近",
+          "shots": 0,
+          "hits": 0,
+          "moves": 8
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "移至(5,5)：向敌方位逼近"
+        },
+        "A": {
+          "action": "move",
+          "direction": "right",
+          "reason": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 3,
+            "y": 4
+          },
+          "to": {
+            "x": 4,
+            "y": 4
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 6,
+            "y": 5
+          },
+          "to": {
+            "x": 5,
+            "y": 5
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (4, 4)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (5, 5)"
+        }
+      ],
+      "timestamp": 1791541315646
+    },
+    {
+      "round": 9,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541315694,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方向 right 转移至 (4, 4)，兼顾掩体隐蔽度 (避开 0 条危险射线) 并形成交叉夹角。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 5,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541316003,
+          "thought": "移至(5,5)：向敌方位逼近",
+          "shots": 0,
+          "hits": 0,
+          "moves": 8
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541315694,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方预测对手位于射程辐射区 (2 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+          "shots": 1,
+          "hits": 0,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 5,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791541316003,
+          "thought": "目视确认敌在5,4，直线无遮挡，开枪",
+          "shots": 1,
+          "hits": 0,
+          "moves": 8
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "shoot",
+          "direction": "up",
+          "reason": "目视确认敌在5,4，直线无遮挡，开枪"
+        },
+        "A": {
+          "action": "shoot",
+          "direction": "right",
+          "reason": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方预测对手位于射程辐射区 (2 种可能交点)，沿 right 方向覆盖射击封锁通路。"
+        }
+      },
+      "moves": [],
+      "shots": [
+        {
+          "side": "A",
+          "from": {
+            "x": 4,
+            "y": 4
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 4
+            }
+          ],
+          "hit": false,
+          "target": "B",
+          "block": {
+            "x": 6,
+            "y": 4
+          }
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 5,
+            "y": 5
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 5,
+              "y": 3
+            },
+            {
+              "x": 5,
+              "y": 2
+            },
+            {
+              "x": 5,
+              "y": 1
+            },
+            {
+              "x": 5,
+              "y": 0
+            }
+          ],
+          "hit": false,
+          "target": "A",
+          "block": null
+        }
+      ],
+      "events": [
+        {
+          "side": "A",
+          "type": "miss",
+          "text": "射线被掩体挡住"
+        },
+        {
+          "side": "B",
+          "type": "miss",
+          "text": "射击落空"
+        }
+      ],
+      "timestamp": 1791541316552
+    },
+    {
+      "round": 10,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541316599,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方预测对手位于射程辐射区 (2 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+          "shots": 1,
+          "hits": 0,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 5,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791541316923,
+          "thought": "目视确认敌在5,4，直线无遮挡，开枪",
+          "shots": 1,
+          "hits": 0,
+          "moves": 8
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541316599,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方预测对手位于射程辐射区 (2 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+          "shots": 2,
+          "hits": 0,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 5,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791541316923,
+          "thought": "目视确认敌在5,4，直线无遮挡，开枪",
+          "shots": 2,
+          "hits": 0,
+          "moves": 8
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "shoot",
+          "direction": "up",
+          "reason": "目视确认敌在5,4，直线无遮挡，开枪"
+        },
+        "A": {
+          "action": "shoot",
+          "direction": "right",
+          "reason": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方预测对手位于射程辐射区 (2 种可能交点)，沿 right 方向覆盖射击封锁通路。"
+        }
+      },
+      "moves": [],
+      "shots": [
+        {
+          "side": "A",
+          "from": {
+            "x": 4,
+            "y": 4
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 4
+            }
+          ],
+          "hit": false,
+          "target": "B",
+          "block": {
+            "x": 6,
+            "y": 4
+          }
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 5,
+            "y": 5
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 5,
+              "y": 3
+            },
+            {
+              "x": 5,
+              "y": 2
+            },
+            {
+              "x": 5,
+              "y": 1
+            },
+            {
+              "x": 5,
+              "y": 0
+            }
+          ],
+          "hit": false,
+          "target": "A",
+          "block": null
+        }
+      ],
+      "events": [
+        {
+          "side": "A",
+          "type": "miss",
+          "text": "射线被掩体挡住"
+        },
+        {
+          "side": "B",
+          "type": "miss",
+          "text": "射击落空"
+        }
+      ],
+      "timestamp": 1791541317465
+    },
+    {
+      "round": 11,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541317512,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方预测对手位于射程辐射区 (2 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+          "shots": 2,
+          "hits": 0,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 5,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791541317822,
+          "thought": "目视确认敌在5,4，直线无遮挡，开枪",
+          "shots": 2,
+          "hits": 0,
+          "moves": 8
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541317512,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方预测对手位于射程辐射区 (2 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+          "shots": 3,
+          "hits": 0,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 5,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791541317822,
+          "thought": "目视确认敌在5,4，直线无遮挡，开枪",
+          "shots": 3,
+          "hits": 0,
+          "moves": 8
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "shoot",
+          "direction": "up",
+          "reason": "目视确认敌在5,4，直线无遮挡，开枪"
+        },
+        "A": {
+          "action": "shoot",
+          "direction": "right",
+          "reason": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方预测对手位于射程辐射区 (2 种可能交点)，沿 right 方向覆盖射击封锁通路。"
+        }
+      },
+      "moves": [],
+      "shots": [
+        {
+          "side": "A",
+          "from": {
+            "x": 4,
+            "y": 4
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 4
+            }
+          ],
+          "hit": false,
+          "target": "B",
+          "block": {
+            "x": 6,
+            "y": 4
+          }
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 5,
+            "y": 5
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 5,
+              "y": 3
+            },
+            {
+              "x": 5,
+              "y": 2
+            },
+            {
+              "x": 5,
+              "y": 1
+            },
+            {
+              "x": 5,
+              "y": 0
+            }
+          ],
+          "hit": false,
+          "target": "A",
+          "block": null
+        }
+      ],
+      "events": [
+        {
+          "side": "A",
+          "type": "miss",
+          "text": "射线被掩体挡住"
+        },
+        {
+          "side": "B",
+          "type": "miss",
+          "text": "射击落空"
+        }
+      ],
+      "timestamp": 1791541318369
+    },
+    {
+      "round": 12,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541318416,
+          "thought": "对手可能沿走廊前压并在中路架枪；对手可能向掩体后侧迂回寻找射击死角。我方预测对手位于射程辐射区 (2 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+          "shots": 3,
+          "hits": 0,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 5,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791541318726,
+          "thought": "目视确认敌在5,4，直线无遮挡，开枪",
+          "shots": 3,
+          "hits": 0,
+          "moves": 8
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541318416,
+          "thought": "对手可能从 (5, 5) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方预测对手位于射程辐射区 (1 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+          "shots": 4,
+          "hits": 1,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 4,
+          "hp": 2,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791541318726,
+          "thought": "移至(5,4)：向敌方位逼近",
+          "shots": 3,
+          "hits": 0,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "up",
+          "reason": "移至(5,4)：向敌方位逼近"
+        },
+        "A": {
+          "action": "shoot",
+          "direction": "right",
+          "reason": "对手可能从 (5, 5) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方预测对手位于射程辐射区 (1 种可能交点)，沿 right 方向覆盖射击封锁通路。"
+        }
+      },
+      "moves": [
+        {
+          "side": "B",
+          "from": {
+            "x": 5,
+            "y": 5
+          },
+          "to": {
+            "x": 5,
+            "y": 4
+          },
+          "success": true
+        }
+      ],
+      "shots": [
+        {
+          "side": "A",
+          "from": {
+            "x": 4,
+            "y": 4
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 4
+            }
+          ],
+          "hit": true,
+          "target": "B",
+          "block": null
+        }
+      ],
+      "events": [
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (5, 4)"
+        },
+        {
+          "side": "A",
+          "type": "hit",
+          "text": "命中 B，造成 1 点伤害"
+        }
+      ],
+      "timestamp": 1791541319280
+    },
+    {
+      "round": 13,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541319326,
+          "thought": "对手可能从 (5, 5) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方预测对手位于射程辐射区 (1 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+          "shots": 4,
+          "hits": 1,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 4,
+          "hp": 2,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791541319636,
+          "thought": "移至(5,4)：向敌方位逼近",
+          "shots": 3,
+          "hits": 0,
+          "moves": 9
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 2,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541319326,
+          "thought": "对手可能从 (5, 4) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方预测对手位于射程辐射区 (1 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+          "shots": 5,
+          "hits": 2,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 4,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541319636,
+          "thought": "目视确认敌在4,4，直线无遮挡，开枪",
+          "shots": 4,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "shoot",
+          "direction": "left",
+          "reason": "目视确认敌在4,4，直线无遮挡，开枪"
+        },
+        "A": {
+          "action": "shoot",
+          "direction": "right",
+          "reason": "对手可能从 (5, 4) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方预测对手位于射程辐射区 (1 种可能交点)，沿 right 方向覆盖射击封锁通路。"
+        }
+      },
+      "moves": [],
+      "shots": [
+        {
+          "side": "A",
+          "from": {
+            "x": 4,
+            "y": 4
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 4
+            }
+          ],
+          "hit": true,
+          "target": "B",
+          "block": null
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 5,
+            "y": 4
+          },
+          "path": [
+            {
+              "x": 4,
+              "y": 4
+            }
+          ],
+          "hit": true,
+          "target": "A",
+          "block": null
+        }
+      ],
+      "events": [
+        {
+          "side": "A",
+          "type": "hit",
+          "text": "命中 B，造成 1 点伤害"
+        },
+        {
+          "side": "B",
+          "type": "hit",
+          "text": "命中 A，造成 1 点伤害"
+        }
+      ],
+      "timestamp": 1791541320185
+    },
+    {
+      "round": 14,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 2,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541320233,
+          "thought": "对手可能从 (5, 4) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方预测对手位于射程辐射区 (1 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+          "shots": 5,
+          "hits": 2,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 4,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541320542,
+          "thought": "目视确认敌在4,4，直线无遮挡，开枪",
+          "shots": 4,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 4,
+          "hp": 1,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791541320233,
+          "thought": "对手可能从 (5, 4) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方预测对手位于射程辐射区 (1 种可能交点)，沿 right 方向覆盖射击封锁通路。",
+          "shots": 6,
+          "hits": 3,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 4,
+          "hp": 0,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791541320542,
+          "thought": "目视确认敌在4,4，直线无遮挡，开枪",
+          "shots": 5,
+          "hits": 2,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "shoot",
+          "direction": "left",
+          "reason": "目视确认敌在4,4，直线无遮挡，开枪"
+        },
+        "A": {
+          "action": "shoot",
+          "direction": "right",
+          "reason": "对手可能从 (5, 4) 尝试变向掩护；对手可能在当前轴线预瞄射击。我方预测对手位于射程辐射区 (1 种可能交点)，沿 right 方向覆盖射击封锁通路。"
+        }
+      },
+      "moves": [],
+      "shots": [
+        {
+          "side": "A",
+          "from": {
+            "x": 4,
+            "y": 4
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 4
+            }
+          ],
+          "hit": true,
+          "target": "B",
+          "block": null
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 5,
+            "y": 4
+          },
+          "path": [
+            {
+              "x": 4,
+              "y": 4
+            }
+          ],
+          "hit": true,
+          "target": "A",
+          "block": null
+        }
+      ],
+      "events": [
+        {
+          "side": "A",
+          "type": "hit",
+          "text": "命中 B，造成 1 点伤害"
+        },
+        {
+          "side": "B",
+          "type": "hit",
+          "text": "命中 A，造成 1 点伤害"
+        }
+      ],
+      "timestamp": 1791541321089
+    }
+  ]
+}
