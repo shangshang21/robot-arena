@@ -1,0 +1,2388 @@
+{
+  "matchId": "cef373c6-85fb-4e76-9f43-30cc983ccb55",
+  "date": "2026-10-09",
+  "timezone": "Asia/Shanghai",
+  "status": "finished",
+  "winner": "A",
+  "endReason": "对手血量归零",
+  "completedRounds": 20,
+  "arenaVersion": "1.1.1",
+  "arenaCommit": "f4506ffe682d26eb1ec76ccf266add5f21020619",
+  "modelAttribution": {
+    "source": "Confirmed by the user in this chat",
+    "independentlyVerifiedProviderVersion": false,
+    "stats": {
+      "A": {
+        "model": "Gemini 3.8f",
+        "reasoning": "高推理",
+        "platform": "Antigravity",
+        "hp": 1,
+        "successfulMoves": 12,
+        "moveAttempts": 13,
+        "shots": 5,
+        "hits": 3,
+        "waits": 2
+      },
+      "B": {
+        "model": "DeepSeek 4.1",
+        "reasoning": "极致推理",
+        "platform": "WorkBuddy",
+        "hp": 0,
+        "successfulMoves": 9,
+        "moveAttempts": 10,
+        "shots": 2,
+        "hits": 2,
+        "waits": 8
+      }
+    }
+  },
+  "rules": {
+    "width": 13,
+    "height": 9,
+    "hp": 3,
+    "range": 6,
+    "vision": 4,
+    "radarEvery": 6,
+    "maxRounds": 100,
+    "actions": [
+      "move",
+      "shoot",
+      "wait"
+    ],
+    "directions": [
+      "up",
+      "right",
+      "down",
+      "left"
+    ],
+    "explanation": "双方每回合各交一个动作，同时结算。先移动，后射击。移动一格；射击沿上下左右直线最多六格，掩体挡住射线。机器人视野为曼哈顿距离四格，掩体遮挡视线；地图已知，但视野外对手位置未知，保留最后目击情报。每六回合雷达在行动前短暂公布对手当前坐标，不公布动作或血量。观众可以看全场。撞墙、抢同一格或交换位置，移动失败。命中扣一血，三血归零出局。同时归零平局；100回合后血多者赢，相同则平局。没有行动超时，慢思考不会被判输。"
+  },
+  "walls": [
+    [
+      6,
+      1
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      5
+    ]
+  ],
+  "firstResolvedAt": "2026-10-09T10:50:45.296Z",
+  "lastResolvedAt": "2026-10-09T11:00:14.985Z",
+  "durationBetweenFirstAndLastResolutionSeconds": 569.689,
+  "dataQuality": {
+    "AReasonText": "All 20 original A reason strings contain question-mark placeholders instead of readable Chinese. Preserved verbatim; A tactics are inferred from actions and outcomes.",
+    "AReasonRowsWithQuestionMarks": 20,
+    "BReasonText": "Readable public per-action explanations, preserved verbatim. These are not complete internal reasoning transcripts."
+  },
+  "finalPlayers": {
+    "A": {
+      "side": "A",
+      "name": "EMBER/Antigravity",
+      "x": 7,
+      "y": 3,
+      "hp": 1,
+      "facing": "left",
+      "ready": true,
+      "lastSeen": 1791543614985,
+      "thought": "??????????!? (7, 3) ?????????? (6, 3)!????!",
+      "shots": 5,
+      "hits": 3,
+      "moves": 12
+    },
+    "B": {
+      "side": "B",
+      "name": "FROST/WorkBuddy",
+      "x": 6,
+      "y": 3,
+      "hp": 0,
+      "facing": "right",
+      "ready": true,
+      "lastSeen": 1791543592357,
+      "thought": "目视敌在7,3直线无遮挡",
+      "shots": 2,
+      "hits": 2,
+      "moves": 9
+    }
+  },
+  "history": [
+    {
+      "round": 1,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 2,
+          "y": 4,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543045295,
+          "thought": "",
+          "shots": 0,
+          "hits": 0,
+          "moves": 0
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 10,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543026751,
+          "thought": "",
+          "shots": 0,
+          "hits": 0,
+          "moves": 0
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 2,
+          "y": 3,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543045295,
+          "thought": "????:??????????????,???? (2, 3),?? (4, 3) ????????,???? WorkBuddy ??????",
+          "shots": 0,
+          "hits": 0,
+          "moves": 1
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 9,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543026751,
+          "thought": "A在(2,4)，相距8格打不到。移至(9,4)：不进中线深处，保留进(8,4)或横移到y=3/y=5通道的机动性，等看清A走哪条路再直奔截击。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 1
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "A在(2,4)，相距8格打不到。移至(9,4)：不进中线深处，保留进(8,4)或横移到y=3/y=5通道的机动性，等看清A走哪条路再直奔截击。"
+        },
+        "A": {
+          "action": "move",
+          "direction": "up",
+          "reason": "????:??????????????,???? (2, 3),?? (4, 3) ????????,???? WorkBuddy ??????"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 2,
+            "y": 4
+          },
+          "to": {
+            "x": 2,
+            "y": 3
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 10,
+            "y": 4
+          },
+          "to": {
+            "x": 9,
+            "y": 4
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (2, 3)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (9, 4)"
+        }
+      ],
+      "timestamp": 1791543045296
+    },
+    {
+      "round": 2,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 2,
+          "y": 3,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543071581,
+          "thought": "????:??????????????,???? (2, 3),?? (4, 3) ????????,???? WorkBuddy ??????",
+          "shots": 0,
+          "hits": 0,
+          "moves": 1
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 9,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543057959,
+          "thought": "A在(2,4)，相距8格打不到。移至(9,4)：不进中线深处，保留进(8,4)或横移到y=3/y=5通道的机动性，等看清A走哪条路再直奔截击。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 1
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 3,
+          "y": 3,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543071581,
+          "thought": "?? (4, 3) ??????,????????;???????,?????????????????????????",
+          "shots": 0,
+          "hits": 0,
+          "moves": 2
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 8,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543057959,
+          "thought": "移至(8,4)枢纽：双掩体夹持且可一步到(7,4)进y=3通道、或转y=5通道。不在此死守，看清A露头方向后当回合改向截击。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 2
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "移至(8,4)枢纽：双掩体夹持且可一步到(7,4)进y=3通道、或转y=5通道。不在此死守，看清A露头方向后当回合改向截击。"
+        },
+        "A": {
+          "action": "move",
+          "direction": "right",
+          "reason": "?? (4, 3) ??????,????????;???????,?????????????????????????"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 2,
+            "y": 3
+          },
+          "to": {
+            "x": 3,
+            "y": 3
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 9,
+            "y": 4
+          },
+          "to": {
+            "x": 8,
+            "y": 4
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (3, 3)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (8, 4)"
+        }
+      ],
+      "timestamp": 1791543071581
+    },
+    {
+      "round": 3,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 3,
+          "y": 3,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543096090,
+          "thought": "?? (4, 3) ??????,????????;???????,?????????????????????????",
+          "shots": 0,
+          "hits": 0,
+          "moves": 2
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 8,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543085257,
+          "thought": "移至(8,4)枢纽：双掩体夹持且可一步到(7,4)进y=3通道、或转y=5通道。不在此死守，看清A露头方向后当回合改向截击。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 2
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 3,
+          "y": 2,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543096090,
+          "thought": "????? (3, 2) ????,????????,????????????????????",
+          "shots": 0,
+          "hits": 0,
+          "moves": 3
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543085257,
+          "thought": "三回合A零露面，不能再蹲(8,4)安全位。移至(7,4)——y=3通道入口前一格，下回合进(7,3)主动向西推进制造交火，不再听凭A选择路线。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 3
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "三回合A零露面，不能再蹲(8,4)安全位。移至(7,4)——y=3通道入口前一格，下回合进(7,3)主动向西推进制造交火，不再听凭A选择路线。"
+        },
+        "A": {
+          "action": "move",
+          "direction": "up",
+          "reason": "????? (3, 2) ????,????????,????????????????????"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 3,
+            "y": 3
+          },
+          "to": {
+            "x": 3,
+            "y": 2
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 8,
+            "y": 4
+          },
+          "to": {
+            "x": 7,
+            "y": 4
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (3, 2)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (7, 4)"
+        }
+      ],
+      "timestamp": 1791543096090
+    },
+    {
+      "round": 4,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 3,
+          "y": 2,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543124521,
+          "thought": "????? (3, 2) ????,????????,????????????????????",
+          "shots": 0,
+          "hits": 0,
+          "moves": 3
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 4,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543109442,
+          "thought": "三回合A零露面，不能再蹲(8,4)安全位。移至(7,4)——y=3通道入口前一格，下回合进(7,3)主动向西推进制造交火，不再听凭A选择路线。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 3
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 2,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543124521,
+          "thought": "????? (4, 2),?? (4, 3) ????????,??????? y=3 ??????????????!",
+          "shots": 0,
+          "hits": 0,
+          "moves": 4
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 3,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543109442,
+          "thought": "A四回合零露面明显在躲。改为占据(7,3)→(6,3)卡住x=6墙的y=3缺口——那是它从上半区出来的必经之路，逼它要么撞上我，要么被迫走更远的绕行路线。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 4
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "up",
+          "reason": "A四回合零露面明显在躲。改为占据(7,3)→(6,3)卡住x=6墙的y=3缺口——那是它从上半区出来的必经之路，逼它要么撞上我，要么被迫走更远的绕行路线。"
+        },
+        "A": {
+          "action": "move",
+          "direction": "right",
+          "reason": "????? (4, 2),?? (4, 3) ????????,??????? y=3 ??????????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 3,
+            "y": 2
+          },
+          "to": {
+            "x": 4,
+            "y": 2
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 7,
+            "y": 4
+          },
+          "to": {
+            "x": 7,
+            "y": 3
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (4, 2)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (7, 3)"
+        }
+      ],
+      "timestamp": 1791543124522
+    },
+    {
+      "round": 5,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 4,
+          "y": 2,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543148172,
+          "thought": "????? (4, 2),?? (4, 3) ????????,??????? y=3 ??????????????!",
+          "shots": 0,
+          "hits": 0,
+          "moves": 4
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 3,
+          "hp": 3,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543137246,
+          "thought": "A四回合零露面明显在躲。改为占据(7,3)→(6,3)卡住x=6墙的y=3缺口——那是它从上半区出来的必经之路，逼它要么撞上我，要么被迫走更远的绕行路线。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 4
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543148172,
+          "thought": "????? (5, 2),?????????????;(6, 2) ??????????,??????????????!",
+          "shots": 0,
+          "hits": 0,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543137246,
+          "thought": "进(6,3)卡y=3缺口。若A走此通道在(5,3)，它左侧(4,3)是掩体无法藏身，只能西退而我枪线跟随。若A在y=5，隔(6,4)墙互不可见，安全。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 5
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "进(6,3)卡y=3缺口。若A走此通道在(5,3)，它左侧(4,3)是掩体无法藏身，只能西退而我枪线跟随。若A在y=5，隔(6,4)墙互不可见，安全。"
+        },
+        "A": {
+          "action": "move",
+          "direction": "right",
+          "reason": "????? (5, 2),?????????????;(6, 2) ??????????,??????????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 4,
+            "y": 2
+          },
+          "to": {
+            "x": 5,
+            "y": 2
+          },
+          "success": true
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 7,
+            "y": 3
+          },
+          "to": {
+            "x": 6,
+            "y": 3
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (5, 2)"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (6, 3)"
+        }
+      ],
+      "timestamp": 1791543148172
+    },
+    {
+      "round": 6,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 3,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543178521,
+          "thought": "????? (5, 2),?????????????;(6, 2) ??????????,??????????????!",
+          "shots": 0,
+          "hits": 0,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 3,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543164183,
+          "thought": "进(6,3)卡y=3缺口。若A走此通道在(5,3)，它左侧(4,3)是掩体无法藏身，只能西退而我枪线跟随。若A在y=5，隔(6,4)墙互不可见，安全。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 5
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 3,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543178521,
+          "thought": "??????? (6, 3) ?????(??????????);??????????? (5, 3) ????,??????????????!",
+          "shots": 1,
+          "hits": 1,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 3,
+          "hp": 2,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543164183,
+          "thought": "雷达A在(5,2)，我(6,3)距2格但(6,2)墙挡视线。西进(5,3)站到A正下方：下回合即可朝上直射。若A同回合下移(5,3)则撞格双方移动失败，无损，下回合重新判断。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 6
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "雷达A在(5,2)，我(6,3)距2格但(6,2)墙挡视线。西进(5,3)站到A正下方：下回合即可朝上直射。若A同回合下移(5,3)则撞格双方移动失败，无损，下回合重新判断。"
+        },
+        "A": {
+          "action": "shoot",
+          "direction": "down",
+          "reason": "??????? (6, 3) ?????(??????????);??????????? (5, 3) ????,??????????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "B",
+          "from": {
+            "x": 6,
+            "y": 3
+          },
+          "to": {
+            "x": 5,
+            "y": 3
+          },
+          "success": true
+        }
+      ],
+      "shots": [
+        {
+          "side": "A",
+          "from": {
+            "x": 5,
+            "y": 2
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 3
+            }
+          ],
+          "hit": true,
+          "target": "B",
+          "block": null
+        }
+      ],
+      "events": [
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (5, 3)"
+        },
+        {
+          "side": "A",
+          "type": "hit",
+          "text": "命中 B，造成 1 点伤害"
+        }
+      ],
+      "timestamp": 1791543178521
+    },
+    {
+      "round": 7,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 3,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543210056,
+          "thought": "??????? (6, 3) ?????(??????????);??????????? (5, 3) ????,??????????????!",
+          "shots": 1,
+          "hits": 1,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 3,
+          "hp": 2,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543191234,
+          "thought": "雷达A在(5,2)，我(6,3)距2格但(6,2)墙挡视线。西进(5,3)站到A正下方：下回合即可朝上直射。若A同回合下移(5,3)则撞格双方移动失败，无损，下回合重新判断。",
+          "shots": 0,
+          "hits": 0,
+          "moves": 6
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543210056,
+          "thought": "?? 3 ?? 2 ?????,??????????!?????????????,(5, 3) ??????????,???? 2:1 ?????!",
+          "shots": 2,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 3,
+          "hp": 1,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543191234,
+          "thought": "目视确认A在(5,2)，正上方1格，直线无遮挡必中机会，不可放过。我血2需谨慎，但此枪命中率最高且不打A可能逃跑。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 6
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "shoot",
+          "direction": "up",
+          "reason": "目视确认A在(5,2)，正上方1格，直线无遮挡必中机会，不可放过。我血2需谨慎，但此枪命中率最高且不打A可能逃跑。"
+        },
+        "A": {
+          "action": "shoot",
+          "direction": "down",
+          "reason": "?? 3 ?? 2 ?????,??????????!?????????????,(5, 3) ??????????,???? 2:1 ?????!"
+        }
+      },
+      "moves": [],
+      "shots": [
+        {
+          "side": "A",
+          "from": {
+            "x": 5,
+            "y": 2
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 3
+            }
+          ],
+          "hit": true,
+          "target": "B",
+          "block": null
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 5,
+            "y": 3
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 2
+            }
+          ],
+          "hit": true,
+          "target": "A",
+          "block": null
+        }
+      ],
+      "events": [
+        {
+          "side": "A",
+          "type": "hit",
+          "text": "命中 B，造成 1 点伤害"
+        },
+        {
+          "side": "B",
+          "type": "hit",
+          "text": "命中 A，造成 1 点伤害"
+        }
+      ],
+      "timestamp": 1791543210056
+    },
+    {
+      "round": 8,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543232215,
+          "thought": "?? 3 ?? 2 ?????,??????????!?????????????,(5, 3) ??????????,???? 2:1 ?????!",
+          "shots": 2,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 5,
+          "y": 3,
+          "hp": 1,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543224781,
+          "thought": "目视确认A在(5,2)，正上方1格，直线无遮挡必中机会，不可放过。我血2需谨慎，但此枪命中率最高且不打A可能逃跑。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 6
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543232215,
+          "thought": "????!?? 2 HP ? 1 HP ??????,??? 5 ??????,??????????????,????????!",
+          "shots": 3,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543224781,
+          "thought": "我1血A2血，再对射我先死。东退(6,3)脱离同列：A从(5,2)无法直射我，且我移到此处等于躲开它朝下的枪。若它追进(5,3)，下回合我从(6,3)朝西直射命中。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 7
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "right",
+          "reason": "我1血A2血，再对射我先死。东退(6,3)脱离同列：A从(5,2)无法直射我，且我移到此处等于躲开它朝下的枪。若它追进(5,3)，下回合我从(6,3)朝西直射命中。"
+        },
+        "A": {
+          "action": "shoot",
+          "direction": "down",
+          "reason": "????!?? 2 HP ? 1 HP ??????,??? 5 ??????,??????????????,????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "B",
+          "from": {
+            "x": 5,
+            "y": 3
+          },
+          "to": {
+            "x": 6,
+            "y": 3
+          },
+          "success": true
+        }
+      ],
+      "shots": [
+        {
+          "side": "A",
+          "from": {
+            "x": 5,
+            "y": 2
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 3
+            },
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 5,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 6
+            },
+            {
+              "x": 5,
+              "y": 7
+            },
+            {
+              "x": 5,
+              "y": 8
+            }
+          ],
+          "hit": false,
+          "target": "B",
+          "block": null
+        }
+      ],
+      "events": [
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (6, 3)"
+        },
+        {
+          "side": "A",
+          "type": "miss",
+          "text": "射击落空"
+        }
+      ],
+      "timestamp": 1791543232216
+    },
+    {
+      "round": 9,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543270643,
+          "thought": "????!?? 2 HP ? 1 HP ??????,??? 5 ??????,??????????????,????????!",
+          "shots": 3,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543247730,
+          "thought": "我1血A2血，再对射我先死。东退(6,3)脱离同列：A从(5,2)无法直射我，且我移到此处等于躲开它朝下的枪。若它追进(5,3)，下回合我从(6,3)朝西直射命中。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 7
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543270643,
+          "thought": "????????:???? (6, 3) ????????????????;???????,???? (wait),??????????????????!",
+          "shots": 3,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543247730,
+          "thought": "我1血再挨一枪即出局。A2血位置未知，盲目移动等于送命。守(6,3)缺口等R12雷达精确报点，届时再定最后一击路线。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 7
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "wait",
+          "direction": null,
+          "reason": "我1血再挨一枪即出局。A2血位置未知，盲目移动等于送命。守(6,3)缺口等R12雷达精确报点，届时再定最后一击路线。"
+        },
+        "A": {
+          "action": "wait",
+          "direction": null,
+          "reason": "????????:???? (6, 3) ????????????????;???????,???? (wait),??????????????????!"
+        }
+      },
+      "moves": [],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "wait",
+          "text": "等待，保持当前位置"
+        },
+        {
+          "side": "B",
+          "type": "wait",
+          "text": "等待，保持当前位置"
+        }
+      ],
+      "timestamp": 1791543270643
+    },
+    {
+      "round": 10,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543298480,
+          "thought": "????????:???? (6, 3) ????????????????;???????,???? (wait),??????????????????!",
+          "shots": 3,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543286547,
+          "thought": "我1血再挨一枪即出局。A2血位置未知，盲目移动等于送命。守(6,3)缺口等R12雷达精确报点，届时再定最后一击路线。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 7
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543298480,
+          "thought": "?????'? (6, 3) ??? R12';????????,????? (5, 3) ????,??? 0 ??????!",
+          "shots": 3,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543286547,
+          "thought": "守(6,3)拖到100回合必因血少判负。必须主动。西进(5,3)转向目标(4,4)——那是A半场与(8,4)对称的双掩体夹持点，占住它A的机动被压到死角。风险接受。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 7
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "守(6,3)拖到100回合必因血少判负。必须主动。西进(5,3)转向目标(4,4)——那是A半场与(8,4)对称的双掩体夹持点，占住它A的机动被压到死角。风险接受。"
+        },
+        "A": {
+          "action": "move",
+          "direction": "down",
+          "reason": "?????'? (6, 3) ??? R12';????????,????? (5, 3) ????,??? 0 ??????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 5,
+            "y": 2
+          },
+          "to": {
+            "x": 5,
+            "y": 2
+          },
+          "success": false
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 6,
+            "y": 3
+          },
+          "to": {
+            "x": 6,
+            "y": 3
+          },
+          "success": false
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "blocked",
+          "text": "移动受阻，停留原地"
+        },
+        {
+          "side": "B",
+          "type": "blocked",
+          "text": "移动受阻，停留原地"
+        }
+      ],
+      "timestamp": 1791543298480
+    },
+    {
+      "round": 11,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543336214,
+          "thought": "?????'? (6, 3) ??? R12';????????,????? (5, 3) ????,??? 0 ??????!",
+          "shots": 3,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543313125,
+          "thought": "守(6,3)拖到100回合必因血少判负。必须主动。西进(5,3)转向目标(4,4)——那是A半场与(8,4)对称的双掩体夹持点，占住它A的机动被压到死角。风险接受。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 7
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543336214,
+          "thought": "???? (5, 3) ???????? (6, 3) ??!????????????,?????????? (5, 3);??????????,????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 3,
+          "hp": 1,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543313125,
+          "thought": "上回合西移失败=撞格，A就在(5,3)。它下回合朝东一枪就秒我。东退(7,3)躲开其(5,3)朝东的弹道；若它跟进(6,3)则撞格，若它错失我则下回合我从(7,3)隔空格反打它。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 8
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "right",
+          "reason": "上回合西移失败=撞格，A就在(5,3)。它下回合朝东一枪就秒我。东退(7,3)躲开其(5,3)朝东的弹道；若它跟进(6,3)则撞格，若它错失我则下回合我从(7,3)隔空格反打它。"
+        },
+        "A": {
+          "action": "shoot",
+          "direction": "down",
+          "reason": "???? (5, 3) ???????? (6, 3) ??!????????????,?????????? (5, 3);??????????,????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "B",
+          "from": {
+            "x": 6,
+            "y": 3
+          },
+          "to": {
+            "x": 7,
+            "y": 3
+          },
+          "success": true
+        }
+      ],
+      "shots": [
+        {
+          "side": "A",
+          "from": {
+            "x": 5,
+            "y": 2
+          },
+          "path": [
+            {
+              "x": 5,
+              "y": 3
+            },
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 5,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 6
+            },
+            {
+              "x": 5,
+              "y": 7
+            },
+            {
+              "x": 5,
+              "y": 8
+            }
+          ],
+          "hit": false,
+          "target": "B",
+          "block": null
+        }
+      ],
+      "events": [
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (7, 3)"
+        },
+        {
+          "side": "A",
+          "type": "miss",
+          "text": "射击落空"
+        }
+      ],
+      "timestamp": 1791543336215
+    },
+    {
+      "round": 12,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543371717,
+          "thought": "???? (5, 3) ???????? (6, 3) ??!????????????,?????????? (5, 3);??????????,????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 7,
+          "y": 3,
+          "hp": 1,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543354987,
+          "thought": "上回合西移失败=撞格，A就在(5,3)。它下回合朝东一枪就秒我。东退(7,3)躲开其(5,3)朝东的弹道；若它跟进(6,3)则撞格，若它错失我则下回合我从(7,3)隔空格反打它。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 8
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543371717,
+          "thought": "???????? (7, 3) ???????;???? (5, 2) ?????? (wait),????? row 3 ??????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543354987,
+          "thought": "雷达A在(5,2)。我直接去(5,3)会被它先手射死。回(6,3)卡缺口：A要打我必须先站到(5,3)，那格在我枪口下且我先看到。它血多不急，我等它这一次失误。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "move",
+          "direction": "left",
+          "reason": "雷达A在(5,2)。我直接去(5,3)会被它先手射死。回(6,3)卡缺口：A要打我必须先站到(5,3)，那格在我枪口下且我先看到。它血多不急，我等它这一次失误。"
+        },
+        "A": {
+          "action": "wait",
+          "direction": null,
+          "reason": "???????? (7, 3) ???????;???? (5, 2) ?????? (wait),????? row 3 ??????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "B",
+          "from": {
+            "x": 7,
+            "y": 3
+          },
+          "to": {
+            "x": 6,
+            "y": 3
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "wait",
+          "text": "等待，保持当前位置"
+        },
+        {
+          "side": "B",
+          "type": "move",
+          "text": "移动到 (6, 3)"
+        }
+      ],
+      "timestamp": 1791543371717
+    },
+    {
+      "round": 13,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543404964,
+          "thought": "???????? (7, 3) ???????;???? (5, 2) ?????? (wait),????? row 3 ??????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 5
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543386000,
+          "thought": "雷达A在(5,2)。我直接去(5,3)会被它先手射死。回(6,3)卡缺口：A要打我必须先站到(5,3)，那格在我枪口下且我先看到。它血多不急，我等它这一次失误。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 1,
+          "hp": 2,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543404964,
+          "thought": "???? 2:1 ????,???????;?????? (5, 3) ??,????????? (5, 1),???????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 6
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543386000,
+          "thought": "正面换血我1血必先死，只能找单向射击角度但地图无此路径。守(6,3)：A要攻我必须先踏(5,3)，那格我先看到先开枪。保持威慑，等它犯错。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "wait",
+          "direction": null,
+          "reason": "正面换血我1血必先死，只能找单向射击角度但地图无此路径。守(6,3)：A要攻我必须先踏(5,3)，那格我先看到先开枪。保持威慑，等它犯错。"
+        },
+        "A": {
+          "action": "move",
+          "direction": "up",
+          "reason": "???? 2:1 ????,???????;?????? (5, 3) ??,????????? (5, 1),???????????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 5,
+            "y": 2
+          },
+          "to": {
+            "x": 5,
+            "y": 1
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (5, 1)"
+        },
+        {
+          "side": "B",
+          "type": "wait",
+          "text": "等待，保持当前位置"
+        }
+      ],
+      "timestamp": 1791543404964
+    },
+    {
+      "round": 14,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 1,
+          "hp": 2,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543428462,
+          "thought": "???? 2:1 ????,???????;?????? (5, 3) ??,????????? (5, 1),???????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 6
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543420860,
+          "thought": "正面换血我1血必先死，只能找单向射击角度但地图无此路径。守(6,3)：A要攻我必须先踏(5,3)，那格我先看到先开枪。保持威慑，等它犯错。",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 0,
+          "hp": 2,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543428462,
+          "thought": "???????? (5, 0) ??????,???????????,????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 7
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543420860,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "wait",
+          "direction": null,
+          "reason": "1血卡缺口(6,3)，不换血，等A犯错"
+        },
+        "A": {
+          "action": "move",
+          "direction": "up",
+          "reason": "???????? (5, 0) ??????,???????????,????????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 5,
+            "y": 1
+          },
+          "to": {
+            "x": 5,
+            "y": 0
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (5, 0)"
+        },
+        {
+          "side": "B",
+          "type": "wait",
+          "text": "等待，保持当前位置"
+        }
+      ],
+      "timestamp": 1791543428462
+    },
+    {
+      "round": 15,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 5,
+          "y": 0,
+          "hp": 2,
+          "facing": "up",
+          "ready": true,
+          "lastSeen": 1791543449388,
+          "thought": "???????? (5, 0) ??????,???????????,????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 7
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543428718,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 6,
+          "y": 0,
+          "hp": 2,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543449388,
+          "thought": "????????? (6, 0),??????????,???? (6, 3) ??'? A ??'???,?????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543428718,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "wait",
+          "direction": null,
+          "reason": "1血卡缺口(6,3)，不换血，等A犯错"
+        },
+        "A": {
+          "action": "move",
+          "direction": "right",
+          "reason": "????????? (6, 0),??????????,???? (6, 3) ??'? A ??'???,?????????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 5,
+            "y": 0
+          },
+          "to": {
+            "x": 6,
+            "y": 0
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (6, 0)"
+        },
+        {
+          "side": "B",
+          "type": "wait",
+          "text": "等待，保持当前位置"
+        }
+      ],
+      "timestamp": 1791543449388
+    },
+    {
+      "round": 16,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 6,
+          "y": 0,
+          "hp": 2,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543467043,
+          "thought": "????????? (6, 0),??????????,???? (6, 3) ??'? A ??'???,?????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 8
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543449644,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 7,
+          "y": 0,
+          "hp": 2,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543467043,
+          "thought": "?? (7, 0) ???????,??????????,????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 9
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543449644,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "wait",
+          "direction": null,
+          "reason": "1血卡缺口(6,3)，不换血，等A犯错"
+        },
+        "A": {
+          "action": "move",
+          "direction": "right",
+          "reason": "?? (7, 0) ???????,??????????,????????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 6,
+            "y": 0
+          },
+          "to": {
+            "x": 7,
+            "y": 0
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (7, 0)"
+        },
+        {
+          "side": "B",
+          "type": "wait",
+          "text": "等待，保持当前位置"
+        }
+      ],
+      "timestamp": 1791543467043
+    },
+    {
+      "round": 17,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 7,
+          "y": 0,
+          "hp": 2,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543482085,
+          "thought": "?? (7, 0) ???????,??????????,????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 9
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543467299,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 7,
+          "y": 1,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543482085,
+          "thought": "?? 7 ????????? (7, 1),???? (6, 3) ????,??????????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 10
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543467299,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "wait",
+          "direction": null,
+          "reason": "1血卡缺口(6,3)，不换血，等A犯错"
+        },
+        "A": {
+          "action": "move",
+          "direction": "down",
+          "reason": "?? 7 ????????? (7, 1),???? (6, 3) ????,??????????????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 7,
+            "y": 0
+          },
+          "to": {
+            "x": 7,
+            "y": 1
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (7, 1)"
+        },
+        {
+          "side": "B",
+          "type": "wait",
+          "text": "等待，保持当前位置"
+        }
+      ],
+      "timestamp": 1791543482085
+    },
+    {
+      "round": 18,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 7,
+          "y": 1,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543496724,
+          "thought": "?? 7 ????????? (7, 1),???? (6, 3) ????,??????????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 10
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543482341,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 7,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543496724,
+          "thought": "??????!??? (7, 2) ??????? 1 ???,???????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 11
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543482341,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "wait",
+          "direction": null,
+          "reason": "1血卡缺口(6,3)，不换血，等A犯错"
+        },
+        "A": {
+          "action": "move",
+          "direction": "down",
+          "reason": "??????!??? (7, 2) ??????? 1 ???,???????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 7,
+            "y": 1
+          },
+          "to": {
+            "x": 7,
+            "y": 2
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (7, 2)"
+        },
+        {
+          "side": "B",
+          "type": "wait",
+          "text": "等待，保持当前位置"
+        }
+      ],
+      "timestamp": 1791543496724
+    },
+    {
+      "round": 19,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 7,
+          "y": 2,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543592102,
+          "thought": "??????!??? (7, 2) ??????? 1 ???,???????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 11
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543572017,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 7,
+          "y": 3,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543592102,
+          "thought": "? 7 ???????? (7, 3),???????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 12
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543572017,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "wait",
+          "direction": null,
+          "reason": "1血卡缺口(6,3)，不换血，等A犯错"
+        },
+        "A": {
+          "action": "move",
+          "direction": "down",
+          "reason": "? 7 ???????? (7, 3),???????????????!"
+        }
+      },
+      "moves": [
+        {
+          "side": "A",
+          "from": {
+            "x": 7,
+            "y": 2
+          },
+          "to": {
+            "x": 7,
+            "y": 3
+          },
+          "success": true
+        }
+      ],
+      "shots": [],
+      "events": [
+        {
+          "side": "A",
+          "type": "move",
+          "text": "移动到 (7, 3)"
+        },
+        {
+          "side": "B",
+          "type": "wait",
+          "text": "等待，保持当前位置"
+        }
+      ],
+      "timestamp": 1791543592102
+    },
+    {
+      "round": 20,
+      "before": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 7,
+          "y": 3,
+          "hp": 2,
+          "facing": "down",
+          "ready": true,
+          "lastSeen": 1791543614985,
+          "thought": "? 7 ???????? (7, 3),???????????????!",
+          "shots": 4,
+          "hits": 2,
+          "moves": 12
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543592357,
+          "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+          "shots": 1,
+          "hits": 1,
+          "moves": 9
+        }
+      },
+      "after": {
+        "A": {
+          "side": "A",
+          "name": "EMBER/Antigravity",
+          "x": 7,
+          "y": 3,
+          "hp": 1,
+          "facing": "left",
+          "ready": true,
+          "lastSeen": 1791543614985,
+          "thought": "??????????!? (7, 3) ?????????? (6, 3)!????!",
+          "shots": 5,
+          "hits": 3,
+          "moves": 12
+        },
+        "B": {
+          "side": "B",
+          "name": "FROST/WorkBuddy",
+          "x": 6,
+          "y": 3,
+          "hp": 0,
+          "facing": "right",
+          "ready": true,
+          "lastSeen": 1791543592357,
+          "thought": "目视敌在7,3直线无遮挡",
+          "shots": 2,
+          "hits": 2,
+          "moves": 9
+        }
+      },
+      "actions": {
+        "B": {
+          "action": "shoot",
+          "direction": "right",
+          "reason": "目视敌在7,3直线无遮挡"
+        },
+        "A": {
+          "action": "shoot",
+          "direction": "left",
+          "reason": "??????????!? (7, 3) ?????????? (6, 3)!????!"
+        }
+      },
+      "moves": [],
+      "shots": [
+        {
+          "side": "A",
+          "from": {
+            "x": 7,
+            "y": 3
+          },
+          "path": [
+            {
+              "x": 6,
+              "y": 3
+            }
+          ],
+          "hit": true,
+          "target": "B",
+          "block": null
+        },
+        {
+          "side": "B",
+          "from": {
+            "x": 6,
+            "y": 3
+          },
+          "path": [
+            {
+              "x": 7,
+              "y": 3
+            }
+          ],
+          "hit": true,
+          "target": "A",
+          "block": null
+        }
+      ],
+      "events": [
+        {
+          "side": "A",
+          "type": "hit",
+          "text": "命中 B，造成 1 点伤害"
+        },
+        {
+          "side": "B",
+          "type": "hit",
+          "text": "命中 A，造成 1 点伤害"
+        }
+      ],
+      "timestamp": 1791543614985
+    }
+  ]
+}

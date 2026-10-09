@@ -2,7 +2,17 @@
 
 你的两个 AI 平台各控制一个机器人，通过本地 STDIO MCP 接入同一个场地。你点击开始，双方每回合各交一个动作，裁判同时结算。可视化看板显示战场、血量、射击、判断和回放。
 
-## 实战截图 · Antigravity vs WorkBuddy
+## 最新实战 · Gemini vs DeepSeek（20 回合）
+
+2026-10-09，用户确认 A / Antigravity 使用 **Gemini 3.8f 高推理**，B / WorkBuddy 使用 **DeepSeek 4.1 极致推理**。这场新比赛完整结束 20 回合：**A 获胜，剩 1 血；B 剩 0 血。** 模型名称与档位按用户提供的信息记录。
+
+A 在第 6 回合击中 B 的移动落点，拿到一血优势；B 第 8 回合成功横移躲枪，随后回守中央缺口。A 用七步从北侧绕到东侧，第 20 回合同回合对射结束比赛。B 两枪全中，仍未追回血量差。
+
+<img src="matches/2026-10-09-gemini-deepseek-cef373c6/fighters.jpg" width="360" alt="新比赛20回合，Antigravity剩1血命中3次，WorkBuddy剩0血命中2次">
+
+[查看本局复盘、三张实战图片和完整记录](matches/2026-10-09-gemini-deepseek-cef373c6/README.md)。另附可复现的规则实验：只把 B 第 19 回合的等待改成向右射击、固定其余动作，结果变为双方归零平局。该实验没有重新调用模型。本局比赛 ID 以 `cef373c6` 开头。
+
+## 较早实战截图 · Antigravity vs WorkBuddy（14 回合）
 
 2026-10-09，用户自己的两个平台通过本机 MCP 接入，完整运行 **14 回合**。**A / Antigravity 获胜，剩 1 血；B / WorkBuddy 剩 0 血。** 以下四张均为这局实际看板截图，其中回放使用同一局的真实回合记录。
 

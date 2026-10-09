@@ -1,0 +1,264 @@
+{
+  "label": "Deterministic counterfactual replay, not another real model match",
+  "change": {
+    "round": 19,
+    "side": "B",
+    "from": {
+      "action": "wait"
+    },
+    "to": {
+      "action": "shoot",
+      "direction": "right"
+    }
+  },
+  "otherActions": "All other actions are exactly the recorded choices; models were not queried again.",
+  "result": {
+    "winner": "draw",
+    "hpA": 0,
+    "hpB": 0,
+    "completedRounds": 20
+  },
+  "round19": {
+    "round": 19,
+    "before": {
+      "A": {
+        "side": "A",
+        "name": "EMBER / 赤焰",
+        "x": 7,
+        "y": 2,
+        "hp": 2,
+        "facing": "down",
+        "ready": true,
+        "lastSeen": 1791544116773,
+        "thought": "??????!??? (7, 2) ??????? 1 ???,???????????!",
+        "shots": 4,
+        "hits": 2,
+        "moves": 11
+      },
+      "B": {
+        "side": "B",
+        "name": "FROST / 凛霜",
+        "x": 6,
+        "y": 3,
+        "hp": 1,
+        "facing": "left",
+        "ready": true,
+        "lastSeen": 1791544116773,
+        "thought": "1血卡缺口(6,3)，不换血，等A犯错",
+        "shots": 1,
+        "hits": 1,
+        "moves": 9
+      }
+    },
+    "after": {
+      "A": {
+        "side": "A",
+        "name": "EMBER / 赤焰",
+        "x": 7,
+        "y": 3,
+        "hp": 1,
+        "facing": "down",
+        "ready": true,
+        "lastSeen": 1791544116773,
+        "thought": "? 7 ???????? (7, 3),???????????????!",
+        "shots": 4,
+        "hits": 2,
+        "moves": 12
+      },
+      "B": {
+        "side": "B",
+        "name": "FROST / 凛霜",
+        "x": 6,
+        "y": 3,
+        "hp": 1,
+        "facing": "right",
+        "ready": true,
+        "lastSeen": 1791544116773,
+        "thought": "Counterfactual: fire on the approach lane instead of waiting.",
+        "shots": 2,
+        "hits": 2,
+        "moves": 9
+      }
+    },
+    "actions": {
+      "A": {
+        "action": "move",
+        "direction": "down",
+        "reason": "? 7 ???????? (7, 3),???????????????!"
+      },
+      "B": {
+        "action": "shoot",
+        "direction": "right",
+        "reason": "Counterfactual: fire on the approach lane instead of waiting."
+      }
+    },
+    "moves": [
+      {
+        "side": "A",
+        "from": {
+          "x": 7,
+          "y": 2
+        },
+        "to": {
+          "x": 7,
+          "y": 3
+        },
+        "success": true
+      }
+    ],
+    "shots": [
+      {
+        "side": "B",
+        "from": {
+          "x": 6,
+          "y": 3
+        },
+        "path": [
+          {
+            "x": 7,
+            "y": 3
+          }
+        ],
+        "hit": true,
+        "target": "A",
+        "block": null
+      }
+    ],
+    "events": [
+      {
+        "side": "A",
+        "type": "move",
+        "text": "移动到 (7, 3)"
+      },
+      {
+        "side": "B",
+        "type": "hit",
+        "text": "命中 A，造成 1 点伤害"
+      }
+    ],
+    "timestamp": 1791544116773
+  },
+  "round20": {
+    "round": 20,
+    "before": {
+      "A": {
+        "side": "A",
+        "name": "EMBER / 赤焰",
+        "x": 7,
+        "y": 3,
+        "hp": 1,
+        "facing": "down",
+        "ready": true,
+        "lastSeen": 1791544116773,
+        "thought": "? 7 ???????? (7, 3),???????????????!",
+        "shots": 4,
+        "hits": 2,
+        "moves": 12
+      },
+      "B": {
+        "side": "B",
+        "name": "FROST / 凛霜",
+        "x": 6,
+        "y": 3,
+        "hp": 1,
+        "facing": "right",
+        "ready": true,
+        "lastSeen": 1791544116773,
+        "thought": "Counterfactual: fire on the approach lane instead of waiting.",
+        "shots": 2,
+        "hits": 2,
+        "moves": 9
+      }
+    },
+    "after": {
+      "A": {
+        "side": "A",
+        "name": "EMBER / 赤焰",
+        "x": 7,
+        "y": 3,
+        "hp": 0,
+        "facing": "left",
+        "ready": true,
+        "lastSeen": 1791544116773,
+        "thought": "??????????!? (7, 3) ?????????? (6, 3)!????!",
+        "shots": 5,
+        "hits": 3,
+        "moves": 12
+      },
+      "B": {
+        "side": "B",
+        "name": "FROST / 凛霜",
+        "x": 6,
+        "y": 3,
+        "hp": 0,
+        "facing": "right",
+        "ready": true,
+        "lastSeen": 1791544116773,
+        "thought": "目视敌在7,3直线无遮挡",
+        "shots": 3,
+        "hits": 3,
+        "moves": 9
+      }
+    },
+    "actions": {
+      "A": {
+        "action": "shoot",
+        "direction": "left",
+        "reason": "??????????!? (7, 3) ?????????? (6, 3)!????!"
+      },
+      "B": {
+        "action": "shoot",
+        "direction": "right",
+        "reason": "目视敌在7,3直线无遮挡"
+      }
+    },
+    "moves": [],
+    "shots": [
+      {
+        "side": "A",
+        "from": {
+          "x": 7,
+          "y": 3
+        },
+        "path": [
+          {
+            "x": 6,
+            "y": 3
+          }
+        ],
+        "hit": true,
+        "target": "B",
+        "block": null
+      },
+      {
+        "side": "B",
+        "from": {
+          "x": 6,
+          "y": 3
+        },
+        "path": [
+          {
+            "x": 7,
+            "y": 3
+          }
+        ],
+        "hit": true,
+        "target": "A",
+        "block": null
+      }
+    ],
+    "events": [
+      {
+        "side": "A",
+        "type": "hit",
+        "text": "命中 B，造成 1 点伤害"
+      },
+      {
+        "side": "B",
+        "type": "hit",
+        "text": "命中 A，造成 1 点伤害"
+      }
+    ],
+    "timestamp": 1791544116773
+  }
+}
